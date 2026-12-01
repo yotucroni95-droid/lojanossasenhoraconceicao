@@ -2,7 +2,9 @@
 // Nunca altere "id" de produto ou variante: eles formam os links já divulgados (#/produto/<id>?cor=<variante>).
 // Campos null = dado ainda não confirmado pela loja (aparece como pendente e "sob consulta").
 // Medidas em centímetros: largura, altura, profundidade. Preços em reais.
-import {produtosLoja} from './catalogo-loja.js?v=13';
+import {produtosLoja} from './catalogo-loja.js?v=14';
+import {produtosNovos, produtosAtualizados} from './catalogo-extra.js?v=14';
+const atualizado = new Map(produtosAtualizados.map(p => [p.id, p]));
 
 export const categories = [
  {"id":"colchoes","name":"Colchões e camas box","image":"assets/catalogo/ti-realeza-amb.jpg","note":"Noites mais bem dormidas.","filtros":["tipo","tamanho","densidade"]},
@@ -16,7 +18,8 @@ export const categories = [
 ];
 
 export const products = [
- ...produtosLoja,
+ ...produtosLoja.map(p => atualizado.get(p.id) || p),
+ ...produtosNovos,
  {"id":"estofado-01","ref":"NSC-001","fabricante":null,"name":"Estofado com almofadas","category":"estofados","tag":"Conforto em destaque",
   "description":"Linhas acolhedoras, braços generosos e almofadas que convidam a ficar. Uma inspiração para transformar a sala no seu lugar favorito.",
   "details":["Encosto com almofadas","Braços acolchoados","Consulte medidas, tecido e configuração com a equipe"],

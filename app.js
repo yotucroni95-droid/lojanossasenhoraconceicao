@@ -1,10 +1,10 @@
-import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=13';
-import {products as produtosBase} from './catalogo.js?v=13';
-import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=13';
-import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, pendencias, galeria, cotar, faseCampanha,
-  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=13';
-import {animarPagina} from './movimento.js?v=13';
-import {carregarCatalogoRemoto} from './loja/remoto.js?v=13';
+import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=14';
+import {products as produtosBase} from './catalogo.js?v=14';
+import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=14';
+import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, cm, pendencias, galeria, cotar, faseCampanha,
+  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=14';
+import {animarPagina} from './movimento.js?v=14';
+import {carregarCatalogoRemoto} from './loja/remoto.js?v=14';
 await carregarCatalogoRemoto();
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -216,7 +216,7 @@ function renderVariant() {
   '<fieldset class="variant-field"><legend>' + (p.variants.some(x => x.color !== '#d9d2c5') ? (p.variants.length > 1 ? 'Escolha a cor' : 'Cor / acabamento') : (p.variants.length > 1 ? 'Escolha a opção' : 'Opção')) + ' <strong id="chosen-color">' + esc(v.name) + '</strong></legend><div class="swatches">' + p.variants.map((item, i) => '<button type="button" data-variant="' + i + '" style="--swatch:' + item.color + '" class="swatch ' + (i === selectedVariant ? 'selected' : '') + (item.color === '#d9d2c5' ? ' sem-cor' : '') + '" aria-label="' + esc(item.name) + (item.demo ? ' — simulação' : '') + (disponibilidade(item).codigo === 'esgotado' ? ' — esgotado' : '') + '" aria-pressed="' + (i === selectedVariant) + '"><span></span><small>' + esc(item.name) + '</small></button>').join('') + '</div>' + (v.demo ? '<p class="variant-notice">Cor simulada com IA. Disponibilidade não confirmada.</p>' : '') + '</fieldset>' +
   '<div class="product-buy"><div class="quantity-control"><button data-quantity="-1" aria-label="Diminuir quantidade">' + icon('minus') + '</button><output id="product-quantity" aria-live="polite">' + productQuantity + '</output><button data-quantity="1" aria-label="Aumentar quantidade">' + icon('plus') + '</button></div><button class="button dark add-product" data-add-product ' + (disp.codigo === 'esgotado' ? 'disabled' : '') + '>' + icon('bag') + (disp.codigo === 'esgotado' ? ' Esgotado' : v.preco == null ? ' Adicionar ao pedido' : ' Comprar') + '</button></div>' +
   '<button class="button whatsapp-button" data-ask-product>' + icon('whatsapp') + ' Perguntar sobre este produto</button>' +
-  '<div class="measures"><h2>Medidas</h2>' + (med ? '<dl><div><dt>Largura</dt><dd>' + v.medidas.largura + ' cm</dd></div><div><dt>Altura</dt><dd>' + v.medidas.altura + ' cm</dd></div><div><dt>Profundidade</dt><dd>' + v.medidas.profundidade + ' cm</dd></div></dl>' + (teste && v.valoresTeste ? '<p class="test-flag">Medidas de teste</p>' : '') +
+  '<div class="measures"><h2>Medidas</h2>' + (med ? '<dl><div><dt>Largura</dt><dd>' + cm(v.medidas.largura) + ' cm</dd></div><div><dt>Altura</dt><dd>' + cm(v.medidas.altura) + ' cm</dd></div><div><dt>Profundidade</dt><dd>' + cm(v.medidas.profundidade) + ' cm</dd></div></dl>' + (teste && v.valoresTeste ? '<p class="test-flag">Medidas de teste</p>' : '') +
     '<details class="fit-check"><summary>Será que cabe no meu espaço?</summary><form data-fit><p>Meça o espaço livre onde o móvel vai ficar.</p><div class="fit-fields"><label>Largura livre (cm)<input name="largura" type="number" inputmode="numeric" min="1" max="2000" required></label><label>Profundidade livre (cm)<input name="profundidade" type="number" inputmode="numeric" min="1" max="2000" required></label><label>Altura livre (cm) <small>opcional</small><input name="altura" type="number" inputmode="numeric" min="1" max="2000"></label></div><button class="button dark" type="submit">Conferir</button><p id="fit-result" role="status" aria-live="polite"></p></form></details>'
     : '<p class="missing">Medidas (largura, altura e profundidade) ainda não confirmadas pela loja. Pergunte pelo WhatsApp antes de comprar.</p>') + '</div>';
   $('#sticky-buy').innerHTML = '<div><strong>' + (v.preco == null ? (blackGeral() ? 'Preço de Black' : 'Sob consulta') : reais(v.preco)) + '</strong><small>' + esc(v.name) + '</small></div><button class="icon-button" data-ask-product aria-label="Perguntar sobre este produto no WhatsApp">' + icon('whatsapp') + '</button><button class="button dark" data-add-product ' + (disp.codigo === 'esgotado' ? 'disabled' : '') + '>' + (disp.codigo === 'esgotado' ? 'Esgotado' : comPreco ? 'Comprar' : 'Adicionar') + '</button>';
@@ -309,7 +309,7 @@ const api = {
   },
   async local() {
     if (this.nucleoLocal) return this.nucleoLocal;
-    const {criarNucleo} = await import('./loja/pedidos.js?v=13');
+    const {criarNucleo} = await import('./loja/pedidos.js?v=14');
     this.nucleoLocal = criarNucleo({modo: 'teste', segredo: 'simulacao-no-navegador-0001',
       armazenamento: {async ler() { return ls.get('conceicao-simulacao-pagamentos', null); }, async gravar(s) { ls.set('conceicao-simulacao-pagamentos', s); }},
       provedor: {async criarCobranca(p) { return {url: '#/pagamento-teste/' + p.id, referencia: 'simulado'}; }}});
@@ -397,7 +397,7 @@ async function simulatedProviderPage(id) {
   main.dataset.order = p.id;
 }
 async function simulate(status) {
-  const {assinar} = await import('./loja/pedidos.js?v=13');
+  const {assinar} = await import('./loja/pedidos.js?v=14');
   const n = await api.local(), p = await n.consultar(main.dataset.order);
   const corpo = JSON.stringify({id: 'evt_' + Math.random().toString(36).slice(2), pedido: p.id, status, valor: p.total});
   const sig = await assinar('simulacao-no-navegador-0001', corpo);
@@ -443,7 +443,7 @@ function route() {
   else if (path.startsWith('/pedido/')) orderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path.startsWith('/pagamento-teste/')) simulatedProviderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path === '/manutencao') maintenancePage();
-  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=13').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
+  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=14').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
   else if (path === '/' || !path) home();
   else notFound();
   document.body.dataset.rota = path.split('/')[1] || 'inicio';

@@ -1,0 +1,19 @@
+// Gera o SQL que grava no banco (Supabase) os produtos de catalogo-extra.js.
+// Uso: node ferramentas/sql-produtos.mjs [ordem-inicial] > painel/produtos-AAAA-MM-DD.sql
+// Novos produtos entram no fim da lista; produtos já existentes têm só os dados trocados (ordem e link continuam iguais).
+import {produtosNovos, produtosAtualizados} from '../catalogo-extra.js';
+
+const site = 'conceicao';
+let ordem = Number(process.argv[2] ?? 208);
+const json = p => {
+  const s = JSON.stringify(p);
+  if (s.includes('$dados$')) throw new Error('texto proibido em ' + p.id);
+  return '$dados$' + s + '$dados$::jsonb';
+};
+const linhas = ['-- Cole no Supabase (SQL Editor) e clique em Run. Pode rodar de novo sem duplicar nada.', 'begin;'];
+for (const p of produtosNovos)
+  linhas.push(`insert into public.produtos (site, id, ordem, dados) values ('${site}', '${p.id}', ${ordem++}, ${json(p)})\n  on conflict (site, id) do update set dados = excluded.dados;`);
+for (const p of produtosAtualizados)
+  linhas.push(`update public.produtos set dados = ${json(p)} where site = '${site}' and id = '${p.id}';`);
+linhas.push('commit;', `select count(*) as produtos_no_site from public.produtos where site = '${site}';`);
+console.log(linhas.join('\n'));

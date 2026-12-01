@@ -1,8 +1,8 @@
 // Regras compartilhadas entre o site e o servidor de pagamento: preço vigente, campanha,
 // estoque, frete e mensagens. O servidor recalcula tudo com este mesmo código antes de cobrar.
-import {products, categories} from '../catalogo.js?v=13';
-import {campanhas, entrega, loja} from '../config.js?v=13';
-import {variantesTeste, ofertasTeste} from '../dados-teste.js?v=13';
+import {products, categories} from '../catalogo.js?v=14';
+import {campanhas, entrega, loja} from '../config.js?v=14';
+import {variantesTeste, ofertasTeste} from '../dados-teste.js?v=14';
 
 export {categories, campanhas, loja, entrega};
 
@@ -60,9 +60,10 @@ export function disponibilidade(v) {
   return {codigo: 'disponivel', texto: v.estoque === 1 ? 'Última unidade' : v.estoque === 2 ? 'Últimas 2 unidades' : 'Disponível'};
 }
 
+export const cm = x => String(x).replace('.', ',');
 export function medidasTexto(m) {
   if (!m || [m.largura, m.altura, m.profundidade].some(x => x == null)) return null;
-  return 'L ' + m.largura + ' × A ' + m.altura + ' × P ' + m.profundidade + ' cm';
+  return 'L ' + cm(m.largura) + ' × A ' + cm(m.altura) + ' × P ' + cm(m.profundidade) + ' cm';
 }
 
 export function pendencias(p, v) {
