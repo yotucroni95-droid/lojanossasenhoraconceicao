@@ -6,7 +6,8 @@ import {produtosNovos, produtosAtualizados} from '../catalogo-extra.js';
 const site = 'conceicao';
 let ordem = Number(process.argv[2] ?? 208);
 const json = p => {
-  const s = JSON.stringify(p);
+  // Acentos viram \uXXXX: o arquivo fica só com caracteres simples e não se estraga ao copiar e colar.
+  const s = JSON.stringify(p).replace(/[\u007f-￿]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   if (s.includes('$dados$')) throw new Error('texto proibido em ' + p.id);
   return '$dados$' + s + '$dados$::jsonb';
 };

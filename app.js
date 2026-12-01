@@ -1,11 +1,11 @@
-import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=14';
-import {products as produtosBase} from './catalogo.js?v=14';
-import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=14';
+import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=15';
+import {products as produtosBase} from './catalogo.js?v=15';
+import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=15';
 import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, cm, pendencias, galeria, cotar, faseCampanha,
-  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=14';
-import {animarPagina} from './movimento.js?v=14';
-import {carregarCatalogoRemoto} from './loja/remoto.js?v=14';
-await carregarCatalogoRemoto();
+  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=15';
+import {animarPagina} from './movimento.js?v=15';
+import {carregarCatalogoRemoto} from './loja/remoto.js?v=15';
+carregarCatalogoRemoto(atualizarDoBanco);
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -309,7 +309,7 @@ const api = {
   },
   async local() {
     if (this.nucleoLocal) return this.nucleoLocal;
-    const {criarNucleo} = await import('./loja/pedidos.js?v=14');
+    const {criarNucleo} = await import('./loja/pedidos.js?v=15');
     this.nucleoLocal = criarNucleo({modo: 'teste', segredo: 'simulacao-no-navegador-0001',
       armazenamento: {async ler() { return ls.get('conceicao-simulacao-pagamentos', null); }, async gravar(s) { ls.set('conceicao-simulacao-pagamentos', s); }},
       provedor: {async criarCobranca(p) { return {url: '#/pagamento-teste/' + p.id, referencia: 'simulado'}; }}});
@@ -397,7 +397,7 @@ async function simulatedProviderPage(id) {
   main.dataset.order = p.id;
 }
 async function simulate(status) {
-  const {assinar} = await import('./loja/pedidos.js?v=14');
+  const {assinar} = await import('./loja/pedidos.js?v=15');
   const n = await api.local(), p = await n.consultar(main.dataset.order);
   const corpo = JSON.stringify({id: 'evt_' + Math.random().toString(36).slice(2), pedido: p.id, status, valor: p.total});
   const sig = await assinar('simulacao-no-navegador-0001', corpo);
@@ -429,7 +429,16 @@ function observeReveals() {
   revealObserver = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); revealObserver.unobserve(e.target); } }), {threshold: .07});
   els.forEach(el => revealObserver.observe(el));
 }
-function route() {
+// O banco respondeu com dados novos depois que a página já abriu: redesenha sem atrapalhar quem está digitando ou pagando.
+function atualizarDoBanco({precosMudaram}) {
+  if (precosMudaram) { location.reload(); return; }
+  const rota = (location.hash.slice(1) || '/').split('?')[0];
+  if (/^\/(painel|checkout|pedido|pagamento-teste|manutencao)/.test(rota) || cartDialog.open || waDialog.open) return;
+  if (document.activeElement?.matches?.('input, textarea, select') && main.contains(document.activeElement)) return;
+  const y = scrollY; route(true); scrollTo({top: y, behavior: 'instant'});
+}
+
+function route(silencioso = false) {
   clearInterval(heroTimer); clearTimeout(pollTimer); currentProduct = null; closeMenu(); recarregarCatalogo();
   const raw = location.hash.slice(1) || '/'; const [path, query = ''] = raw.split('?'); const params = new URLSearchParams(query);
   const camp = campanhas.find(c => '/' + c.slug === path);
@@ -443,13 +452,14 @@ function route() {
   else if (path.startsWith('/pedido/')) orderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path.startsWith('/pagamento-teste/')) simulatedProviderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path === '/manutencao') maintenancePage();
-  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=14').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
+  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=15').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
   else if (path === '/' || !path) home();
   else notFound();
   document.body.dataset.rota = path.split('/')[1] || 'inicio';
   const nav = path === '/catalogo' || path.startsWith('/produto/') ? 'catalog' : path === '/promocoes' || camp ? 'promos' : path === '/loja' || path === '/contato' ? 'store' : path === '/' ? 'home' : '';
   $$('[data-nav]').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const c = campanhaVisivel(); $$('[data-campaign-link]').forEach(a => { a.hidden = !c; if (c) { a.href = '#/' + c.slug; a.firstChild.textContent = c.nome + ' '; } });
+  if (silencioso) { $$('.reveal', main).forEach(el => el.classList.add('in-view')); return; }
   window.scrollTo({top: 0, behavior: 'instant'}); if (!params.has('busca')) main.focus({preventScroll: true}); observeReveals(); animarPagina(main);
 }
 
@@ -520,4 +530,4 @@ for (const d of [cartDialog, $('#image-dialog'), waDialog]) {
   d.addEventListener('click', e => { if (e.target !== d) return; const b = d.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close(); });
 }
 if (teste) $('.skip').insertAdjacentHTML('afterend', testBar());
-window.addEventListener('hashchange', route); $('#year').textContent = new Date().getFullYear(); updateCartCount(); route();
+window.addEventListener('hashchange', () => route()); $('#year').textContent = new Date().getFullYear(); updateCartCount(); route();

@@ -1,7 +1,7 @@
 // Catálogo editável pelo painel da loja (#/painel). Os dados ficam no banco (Supabase).
 // Se o banco não estiver configurado ou não responder, o site usa o catálogo fixo dos arquivos.
-import {products} from '../catalogo.js?v=14';
-import {campanhas, banco, loja} from '../config.js?v=14';
+import {products} from '../catalogo.js?v=15';
+import {campanhas, banco, loja} from '../config.js?v=15';
 
 const CACHE = 'conceicao-catalogo-remoto';
 export const bancoAtivo = () => Boolean(banco?.url && banco?.chave && banco?.site);
@@ -36,15 +36,19 @@ async function buscar(tabela, campos, ordem) {
   return r.json();
 }
 
-// Espera o banco por até 3 s; sem resposta, usa a última cópia salva no aparelho ou os arquivos.
-export async function carregarCatalogoRemoto() {
+// Abre o site na hora: usa a última cópia salva no aparelho (ou os arquivos) e busca o banco em segundo plano.
+// Quando o banco responde com algo diferente, guarda a cópia nova e chama aoAtualizar() para redesenhar a página.
+export function carregarCatalogoRemoto(aoAtualizar) {
   if (!bancoAtivo()) return;
-  const busca = Promise.all([buscar('produtos', 'id,dados,ordem', 'ordem'), buscar('ajustes', 'chave,dados')])
-    .then(([produtos, ajustes]) => { const d = {produtos, ajustes}; try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch {} return d; });
-  const prazo = new Promise(ok => setTimeout(() => ok(null), 3000));
-  try {
-    const d = await Promise.race([busca, prazo]);
-    if (d && aplicar(d)) return;
-  } catch {}
-  try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c) aplicar(c); } catch {}
+  let salvo = null;
+  try { salvo = localStorage.getItem(CACHE); if (salvo && !aplicar(JSON.parse(salvo))) salvo = null; } catch { salvo = null; }
+  Promise.all([buscar('produtos', 'id,dados,ordem', 'ordem'), buscar('ajustes', 'chave,dados')])
+    .then(([produtos, ajustes]) => {
+      const d = {produtos, ajustes}, texto = JSON.stringify(d);
+      if (texto === salvo) return;
+      try { localStorage.setItem(CACHE, texto); } catch {}
+      const precosAntes = loja.exibirPrecos;
+      if (aplicar(d)) aoAtualizar?.({precosMudaram: loja.exibirPrecos !== precosAntes});
+    })
+    .catch(() => {});
 }
