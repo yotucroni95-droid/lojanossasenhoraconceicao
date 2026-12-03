@@ -1,10 +1,10 @@
-import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=15';
-import {products as produtosBase} from './catalogo.js?v=15';
-import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=15';
+import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=16';
+import {products as produtosBase} from './catalogo.js?v=16';
+import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=16';
 import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, cm, pendencias, galeria, cotar, faseCampanha,
-  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=15';
-import {animarPagina} from './movimento.js?v=15';
-import {carregarCatalogoRemoto} from './loja/remoto.js?v=15';
+  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=16';
+import {animarPagina} from './movimento.js?v=16';
+import {carregarCatalogoRemoto} from './loja/remoto.js?v=16';
 carregarCatalogoRemoto(atualizarDoBanco);
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -88,6 +88,23 @@ function bateBusca(p, busca) {
 const noNome = (p, busca) => termos(busca).every(k => normal(p.name).includes(k.length > 3 && k.endsWith('s') ? k.slice(0, -1) : k));
 const pontos = p => (p.variants.some(v => disponibilidade(v).codigo === 'disponivel') ? 2 : 0) + (p.variants.some(v => v.imageTipo === 'catalogo') ? 1 : 0);
 function buscar(lista, busca) { const r = lista.filter(p => bateBusca(p, busca)); return busca ? r.sort((a, b) => noNome(b, busca) - noNome(a, busca) || pontos(b) - pontos(a)) : r; }
+// Página inicial: uma prateleira por ambiente, na ordem em que o cliente costuma procurar, com as peças mais bonitas primeiro.
+const ORDEM_PRATELEIRAS = ['estofados', 'sala', 'jantar', 'quarto', 'cozinha', 'colchoes', 'complementos', 'eletros'];
+const beleza = p => pontos(p) * 2 + (p.variants[0]?.imageTipo === 'catalogo' ? 2 : 0) + Math.min((p.images || []).length, 3) + Math.min(p.variants.length, 3) / 3;
+function prateleiras(vitrine) {
+  const cats = [...ORDEM_PRATELEIRAS.map(id => categoriasVisiveis.find(c => c.id === id)).filter(Boolean), ...categoriasVisiveis.filter(c => !ORDEM_PRATELEIRAS.includes(c.id))];
+  return '<section class="section prateleiras" aria-label="Produtos por ambiente">' + cats.map(c => {
+    const todos = vitrine.filter(p => p.category === c.id);
+    if (!todos.length) return '';
+    const lista = todos.map((p, i) => [p, i]).sort((a, b) => beleza(b[0]) - beleza(a[0]) || a[1] - b[1]).slice(0, 10).map(x => x[0]);
+    const id = 'prateleira-' + c.id;
+    return '<div class="prateleira"><div class="prateleira-topo"><div><p class="eyebrow">' + todos.length + (todos.length === 1 ? ' PRODUTO' : ' PRODUTOS') + '</p><h2>' + c.name + '</h2></div>' +
+      '<div class="prateleira-acoes"><a class="text-link" href="#/catalogo?categoria=' + c.id + '">Ver todos ' + icon('arrow') + '</a>' +
+      '<button class="seta" data-prateleira="' + id + '" data-dir="-1" aria-label="Voltar em ' + c.name + '">' + icon('arrow') + '</button><button class="seta" data-prateleira="' + id + '" data-dir="1" aria-label="Avançar em ' + c.name + '">' + icon('arrow') + '</button></div></div>' +
+      '<div class="prateleira-trilho" id="' + id + '" tabindex="-1">' + lista.map(card).join('') +
+      '<a class="ver-mais-card" href="#/catalogo?categoria=' + c.id + '"><span>Ver mais<br><b>' + c.name + '</b></span><small>' + todos.length + ' produtos</small>' + icon('arrow') + '</a></div></div>';
+  }).join('') + '<div class="home-more"><a class="button dark" href="#/catalogo">Ver os ' + vitrine.length + ' produtos ' + icon('arrow') + '</a></div></section>';
+}
 function destaques(lista, n) {
   const porCat = categoriasVisiveis.map(c => lista.filter(p => p.category === c.id).sort((a, b) => pontos(b) - pontos(a))).filter(l => l.length);
   const out = []; for (let i = 0; out.length < n && porCat.some(l => l[i]); i++) for (const l of porCat) if (l[i] && out.length < n) out.push(l[i]);
@@ -115,9 +132,9 @@ function home() {
   '<div class="orbita-numeros"><span><b data-conta="' + vitrine.length + '">' + vitrine.length + '</b> produtos no catálogo</span><span><b data-conta="' + categoriasVisiveis.length + '">' + categoriasVisiveis.length + '</b> ambientes</span><span><b>WhatsApp</b> preço, entrega e disponibilidade</span></div></div></section>' +
   '<div class="faixa" aria-hidden="true"><div class="faixa-trilho">' + [0, 1].map(() => '<span>' + categoriasVisiveis.map(c => c.name).concat(['Compra pelo WhatsApp', 'Lagoa do Ouro – PE', camp?.fase === 'ativa' ? esc(camp.nome) : 'Uma casa com a sua essência']).map(t => '<i>' + t + '</i>').join('<em>✦</em>') + '<em>✦</em></span>').join('') + '</div></div>' + campaignBanner(camp) +
   (ofertas.length ? '<section class="section offers"><div class="section-heading"><div><p class="eyebrow">' + (camp?.fase === 'ativa' ? esc(camp.nome).toUpperCase() + ' · ATÉ ' + dataCurta(camp.fim) : 'OFERTAS VIGENTES') + '</p><h2>Ofertas<br><em>de agora.</em></h2></div><a class="text-link" href="#/promocoes">Ver todas as ofertas ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + ofertas.slice(0, 4).map(card).join('') + '</div></section>' : '') +
+  prateleiras(vitrine) +
   '<div class="banda-escura"><section class="section home-rooms"><div class="section-heading"><div><p class="eyebrow">NAVEGUE POR AMBIENTE</p><h2>Escolha o <em>ambiente.</em></h2></div><a class="text-link" href="#/catalogo">Ver todos os produtos ' + icon('arrow') + '</a></div><div class="room-grid">' +
   categoriasVisiveis.map(c => '<a class="room-tile" href="#/catalogo?categoria=' + c.id + '"><img src="' + c.image + '" alt="" loading="lazy" decoding="async" width="640" height="480"><span><b>' + c.name + '</b><small>' + conta(c.id) + ' produtos</small></span></a>').join('') + '</div></section></div>' +
-  '<section class="section selection"><div class="section-heading"><div><p class="eyebrow">DESTAQUES DA LOJA</p><h2>Peças que fazem<br><em>a diferença.</em></h2></div><a class="text-link" href="#/catalogo">Ver catálogo completo ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + destaques(vitrine, 8).map(card).join('') + '</div><div class="home-more"><a class="button dark" href="#/catalogo">Ver os ' + vitrine.length + ' produtos ' + icon('arrow') + '</a></div></section>' +
   '<section class="editorial-hero"><div class="hero-slides">' +
   [{img: 'assets/jantar.jpg', title: 'Para reunir.<br>Para viver.<br><em>Para ser seu.</em>', label: 'ENCONTROS QUE VIRAM MEMÓRIAS', category: 'jantar', item: 'Sala de jantar'},
    {img: 'assets/sofa.jpg', title: 'O melhor lugar<br>do mundo?<br><em>A sua casa.</em>', label: 'CONFORTO EM CADA DETALHE', category: 'estofados', item: 'Estofados'},
@@ -309,7 +326,7 @@ const api = {
   },
   async local() {
     if (this.nucleoLocal) return this.nucleoLocal;
-    const {criarNucleo} = await import('./loja/pedidos.js?v=15');
+    const {criarNucleo} = await import('./loja/pedidos.js?v=16');
     this.nucleoLocal = criarNucleo({modo: 'teste', segredo: 'simulacao-no-navegador-0001',
       armazenamento: {async ler() { return ls.get('conceicao-simulacao-pagamentos', null); }, async gravar(s) { ls.set('conceicao-simulacao-pagamentos', s); }},
       provedor: {async criarCobranca(p) { return {url: '#/pagamento-teste/' + p.id, referencia: 'simulado'}; }}});
@@ -397,7 +414,7 @@ async function simulatedProviderPage(id) {
   main.dataset.order = p.id;
 }
 async function simulate(status) {
-  const {assinar} = await import('./loja/pedidos.js?v=15');
+  const {assinar} = await import('./loja/pedidos.js?v=16');
   const n = await api.local(), p = await n.consultar(main.dataset.order);
   const corpo = JSON.stringify({id: 'evt_' + Math.random().toString(36).slice(2), pedido: p.id, status, valor: p.total});
   const sig = await assinar('simulacao-no-navegador-0001', corpo);
@@ -452,7 +469,7 @@ function route(silencioso = false) {
   else if (path.startsWith('/pedido/')) orderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path.startsWith('/pagamento-teste/')) simulatedProviderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path === '/manutencao') maintenancePage();
-  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=15').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
+  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=16').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
   else if (path === '/' || !path) home();
   else notFound();
   document.body.dataset.rota = path.split('/')[1] || 'inicio';
@@ -475,6 +492,7 @@ document.addEventListener('click', event => {
   if (el.matches('#wa-open')) setTimeout(() => waDialog.close(), 300);
   if (el.matches('[data-hero-next]')) { setHero(heroIndex + 1); startHero(); }
   if (el.matches('[data-hero-prev]')) { setHero(heroIndex - 1); startHero(); }
+  if (el.matches('[data-prateleira]')) { const t = document.getElementById(el.dataset.prateleira); t?.scrollBy({left: Number(el.dataset.dir) * t.clientWidth * 0.85, behavior: economia ? 'auto' : 'smooth'}); }
   if (el.matches('[data-hero-pause]')) { heroPaused = !heroPaused; setHeroPause(); startHero(); }
   if (el.matches('[data-category]')) { filtro.categoria = el.dataset.category; filtro.attrs = {}; $$('[data-category]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); renderFacets(); renderResults(); syncCatalogUrl(); }
   if (el.matches('[data-facet]')) { const k = el.dataset.facet; filtro.attrs[k] = filtro.attrs[k] === el.dataset.value ? undefined : el.dataset.value; if (!filtro.attrs[k]) delete filtro.attrs[k]; renderFacets(); renderResults(); $('[data-facet="' + k + '"][data-value="' + CSS.escape(el.dataset.value) + '"]')?.focus(); }

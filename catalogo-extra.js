@@ -1,4 +1,4 @@
-// Produtos incluídos à mão em 01/12/2026 (cozinhas MGM, Tuboarte, Panan) e ajustes de produtos já publicados.
+// Produtos incluídos à mão em 01/12/2026 (cozinhas MGM, Tuboarte, Panan; Mesa Itália em 02/12) e ajustes de produtos já publicados.
 // O banco (painel) é a fonte principal; este arquivo é a cópia de segurança usada se o banco não responder.
 // SQL para o banco: node ferramentas/sql-produtos.mjs
 export const produtosNovos = [
@@ -1041,6 +1041,70 @@ export const produtosNovos = [
    {
     "campo": "modelo",
     "nota": "Foto sem nome do modelo e do fabricante: confirmar nome e medidas com a loja."
+   }
+  ]
+ },
+ {
+  "id": "mesa-italia-aco-coelho",
+  "ref": "NSC-317",
+  "fabricante": "Aço Coelho",
+  "name": "Mesa Itália com tampo e base de granito",
+  "category": "jantar",
+  "description": "Conjunto de jantar Itália da Aço Coelho: mesa retangular com tampo e base central em granito polido e cadeiras de aço tubular com assento e encosto estofados. Em versões com 6 ou 8 cadeiras, para reunir a família toda à mesa.",
+  "details": [
+   "Tampo e base central em granito",
+   "Cadeiras em aço tubular com pintura cinza grafite",
+   "Assento e encosto estofados, tecido escuro estampado",
+   "Versões com 6 ou 8 cadeiras",
+   "Medidas da mesa: confirme com a equipe pelo WhatsApp"
+  ],
+  "images": [],
+  "vitrine": true,
+  "variants": [
+   {
+    "id": "6-cadeiras",
+    "name": "6 cadeiras · granito cinza",
+    "color": "#7d7f82",
+    "image": "assets/catalogo/ac-mesa-italia-6.jpg",
+    "imageTipo": "ilustrativa",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "6",
+     "acabamento": "Granito cinza · cadeiras grafite"
+    }
+   },
+   {
+    "id": "8-cadeiras",
+    "name": "8 cadeiras · granito cinza",
+    "color": "#7d7f82",
+    "image": "assets/catalogo/ac-mesa-italia-8.jpg",
+    "imageTipo": "ilustrativa",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "8",
+     "acabamento": "Granito cinza · cadeiras grafite"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e fabricante",
+    "arquivo": "fotos enviadas pela loja (WhatsApp)",
+    "nota": "Ficha técnica do modelo Itália não encontrada na internet"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "medidas",
+    "nota": "Pedir medidas da mesa (6 e 8 lugares) e das cadeiras à loja ou à Aço Coelho."
    }
   ]
  }
