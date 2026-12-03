@@ -1003,17 +1003,15 @@ export const produtosNovos = [
  {
   "id": "comoda-4-gavetas-nichos",
   "ref": "NSC-316",
-  "fabricante": null,
-  "name": "Cômoda com 4 gavetas e nichos",
+  "fabricante": "Panan",
+  "name": "Cômoda Malu (vista sem a porta)",
   "category": "quarto",
-  "description": "Cômoda com 4 gavetas amplas e coluna de nichos ao lado para sapatos, bolsas e roupas dobradas.",
+  "description": "Esta é a Cômoda Malu da Panan fotografada sem a porta. Veja a página da Cômoda Malu.",
   "details": [
-   "4 gavetas",
-   "Coluna com 3 nichos",
-   "Consulte medidas com a equipe"
+   "Mesmo produto que a Cômoda Malu"
   ],
   "images": [],
-  "vitrine": true,
+  "vitrine": false,
   "variants": [
    {
     "id": "cinamomo-off-white",
@@ -1040,7 +1038,7 @@ export const produtosNovos = [
   "conflitos": [
    {
     "campo": "modelo",
-    "nota": "Foto sem nome do modelo e do fabricante: confirmar nome e medidas com a loja."
+    "nota": "Identificada como Cômoda Malu (Panan) sem a porta; retirada da vitrine."
    }
   ]
  },
@@ -1050,20 +1048,25 @@ export const produtosNovos = [
   "fabricante": "Aço Coelho",
   "name": "Mesa Itália com tampo e base de granito",
   "category": "jantar",
-  "description": "Conjunto de jantar Itália da Aço Coelho: mesa retangular com tampo e base central em granito polido e cadeiras de aço tubular com assento e encosto estofados. Em versões com 6 ou 8 cadeiras, para reunir a família toda à mesa.",
+  "description": "Conjunto de jantar Itália da Aço Coelho: mesa com tampo e base central em granito e cadeiras de aço tubular com pintura epóxi martelada, assento em espuma D-23 e estofado em napa. Em versões com 6 ou 8 cadeiras, para reunir a família toda à mesa.",
   "details": [
-   "Tampo e base central em granito",
-   "Cadeiras em aço tubular com pintura cinza grafite",
-   "Assento e encosto estofados, tecido escuro estampado",
-   "Versões com 6 ou 8 cadeiras",
-   "Medidas da mesa: confirme com a equipe pelo WhatsApp"
+   "Tampo em granito de 1,5 cm (145 × 75 cm na versão 6 cadeiras)",
+   "Base central em granito (75 × 94,5 × 40 cm)",
+   "Cadeiras em aço tubular 1.1/4\" com pintura epóxi martelada",
+   "Cadeira: 106 cm de altura × 37 × 41 cm; suporta até 110 kg",
+   "Assento em espuma D-23, estofado em napa; encosto em compensado",
+   "Peso da mesa: cerca de 124 kg",
+   "Garantia de 6 meses do fabricante",
+   "Precisa de montagem (parafusos)",
+   "Versão 8 cadeiras: medidas da mesa a confirmar com a equipe",
+   "Não lave as cadeiras; não use produto abrasivo"
   ],
   "images": [],
   "vitrine": true,
   "variants": [
    {
     "id": "6-cadeiras",
-    "name": "6 cadeiras · granito cinza",
+    "name": "6 cadeiras · granito e preto martelado",
     "color": "#7d7f82",
     "image": "assets/catalogo/ac-mesa-italia-6.jpg",
     "imageTipo": "ilustrativa",
@@ -1071,15 +1074,19 @@ export const produtosNovos = [
     "preco": null,
     "parcelado": null,
     "estoque": null,
-    "medidas": null,
+    "medidas": {
+     "largura": 145,
+     "altura": 78,
+     "profundidade": 75
+    },
     "atributos": {
      "lugares": "6",
-     "acabamento": "Granito cinza · cadeiras grafite"
+     "acabamento": "Granito · preto martelado"
     }
    },
    {
     "id": "8-cadeiras",
-    "name": "8 cadeiras · granito cinza",
+    "name": "8 cadeiras · granito e preto martelado",
     "color": "#7d7f82",
     "image": "assets/catalogo/ac-mesa-italia-8.jpg",
     "imageTipo": "ilustrativa",
@@ -1090,21 +1097,24 @@ export const produtosNovos = [
     "medidas": null,
     "atributos": {
      "lugares": "8",
-     "acabamento": "Granito cinza · cadeiras grafite"
+     "acabamento": "Granito · preto martelado"
     }
    }
   ],
   "fontes": [
    {
     "campo": "fotos, nome e fabricante",
-    "arquivo": "fotos enviadas pela loja (WhatsApp)",
-    "nota": "Ficha técnica do modelo Itália não encontrada na internet"
+    "arquivo": "fotos enviadas pela loja (WhatsApp)"
+   },
+   {
+    "campo": "ficha técnica (versão 6 cadeiras)",
+    "url": "https://www.madeiramadeira.com.br/conjunto-de-cozinha-mesa-tampo-em-granito-italia-6-cadeiras-684189.html"
    }
   ],
   "conflitos": [
    {
     "campo": "medidas",
-    "nota": "Pedir medidas da mesa (6 e 8 lugares) e das cadeiras à loja ou à Aço Coelho."
+    "nota": "Versão 8 cadeiras sem ficha publicada: confirmar medidas da mesa com a Aço Coelho."
    }
   ]
  }
@@ -1512,12 +1522,21 @@ export const produtosAtualizados = [
     "url": "https://www.gazin.com.br/produto/comoda-1-porta-4-gavetas-mdf-malu-panan/10904/cinamomooffwhite/sem-voltagem"
    }
   ],
-  "images": [],
+  "images": [
+   {
+    "src": "assets/catalogo/comoda-4-gavetas-nichos.jpg",
+    "tipo": "catalogo",
+    "alt": "Cômoda Malu sem a porta: prateleiras internas",
+    "variante": "cinamomo-off-white"
+   }
+  ],
   "details": [
-   "4 gavetas e 1 porta",
+   "4 gavetas e 1 porta com 2 prateleiras internas",
    "Gavetas com corrediças telescópicas",
+   "Puxadores em MDF na cor do produto",
    "Pés em ABS",
-   "MDF com pintura UV"
+   "100% MDF com pintura UV",
+   "Também fabricada em Branco e Cinamomo (sob encomenda)"
   ],
   "vitrine": true,
   "category": "quarto",
@@ -1563,6 +1582,6 @@ export const produtosAtualizados = [
    }
   ],
   "fabricante": "Panan",
-  "description": "Cômoda Malu da Panan em MDF, com 4 gavetas grandes e 1 porta com prateleiras internas. Espaço para roupas, acessórios e tampo livre para apoio."
+  "description": "Cômoda Malu da Panan, 100% MDF, com 4 gavetas grandes e 1 porta com prateleiras internas, ótima para sapatos e bolsas. Compacta, pensada para quartos menores."
  }
 ];
