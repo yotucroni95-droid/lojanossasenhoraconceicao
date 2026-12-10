@@ -1117,6 +1117,483 @@ export const produtosNovos = [
     "nota": "Versão 8 cadeiras sem ficha publicada: confirmar medidas da mesa com a Aço Coelho."
    }
   ]
+ },
+ {
+  "id": "mesa-safira-premium",
+  "ref": "NSC-318",
+  "fabricante": "Manoval",
+  "name": "Mesa Safira Premium com cadeiras estofadas",
+  "category": "jantar",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Conjunto de jantar Safira, da linha Premium: tampo off white de acabamento liso e fácil de limpar, sobre estrutura de madeira em tom natural, com cadeiras de assento e encosto estofados em tecido bege. Disponível com 4 ou 6 cadeiras.",
+  "details": [
+   "Tampo off white liso",
+   "Estrutura e pés em madeira, tom natural",
+   "Cadeiras com assento e encosto estofados em tecido bege",
+   "Versões com 4 ou 6 cadeiras",
+   "Linha Premium",
+   "Medidas: confirme com a equipe pelo WhatsApp"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "4-cadeiras",
+    "name": "4 cadeiras · off white e madeira",
+    "color": "#e9e6dc",
+    "image": "assets/catalogo/mesa-safira-4.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "4",
+     "acabamento": "Off white · madeira natural"
+    }
+   },
+   {
+    "id": "6-cadeiras",
+    "name": "6 cadeiras · off white e madeira",
+    "color": "#e9e6dc",
+    "image": "assets/catalogo/mesa-safira-6.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "6",
+     "acabamento": "Off white · madeira natural"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "foto 6 cadeiras",
+    "arquivo": "foto tirada na loja (etiqueta de preço borrada)"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "medidas e fabricante",
+    "nota": "Sem ficha publicada. A loja indicou \"mesas de madeira Manoval\" antes desta foto; confirmar medidas com o fabricante."
+   }
+  ]
+ },
+ {
+  "id": "mesa-madri-manoval",
+  "ref": "NSC-319",
+  "fabricante": "Manoval",
+  "name": "Mesa Madri 100% madeira",
+  "category": "jantar",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Conjunto de jantar Madri, da linha Premium da Manoval, feito 100% em madeira de reflorestamento: tampo em réguas de madeira e cadeiras com encosto de ripas verticais. Um visual rústico e resistente, com 4 ou 6 cadeiras.",
+  "details": [
+   "100% madeira de reflorestamento (selo do fabricante)",
+   "Tampo em réguas de madeira",
+   "Cadeiras com encosto de ripas verticais e assento de madeira",
+   "Cadeira: 98 cm de altura × 40 cm de largura × 46 cm de profundidade",
+   "Mesa 4 lugares: 110 × 80 cm, 80 cm de altura",
+   "Mesa 6 lugares: 160 × 80 cm, 80 cm de altura",
+   "Linha Premium"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "4-cadeiras",
+    "name": "4 cadeiras · madeira natural",
+    "color": "#b0723f",
+    "image": "assets/catalogo/manoval-madri.jpg",
+    "imageTipo": "ilustrativa",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 110,
+     "altura": 80,
+     "profundidade": 80
+    },
+    "atributos": {
+     "lugares": "4",
+     "acabamento": "Madeira natural"
+    }
+   },
+   {
+    "id": "6-cadeiras",
+    "name": "6 cadeiras · madeira natural",
+    "color": "#b0723f",
+    "image": "assets/catalogo/manoval-madri.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 160,
+     "altura": 80,
+     "profundidade": 80
+    },
+    "atributos": {
+     "lugares": "6",
+     "acabamento": "Madeira natural"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "medidas e material",
+    "arquivo": "flyer do fabricante (Manoval) enviado no grupo"
+   }
+  ]
+ },
+ {
+  "id": "mesa-italia-manoval",
+  "ref": "NSC-320",
+  "fabricante": "Manoval",
+  "name": "Mesa Itália 100% madeira com cadeiras acolchoadas",
+  "category": "jantar",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Conjunto de jantar Itália da Manoval, 100% em madeira de reflorestamento, com tampo em réguas e cadeiras de encosto ripado e assento acolchoado em tecido marrom escuro. Clássico, aconchegante e resistente, com 4 ou 6 cadeiras.",
+  "details": [
+   "100% madeira de reflorestamento (selo do fabricante)",
+   "Tampo em réguas de madeira",
+   "Cadeiras com encosto ripado e assento acolchoado marrom escuro",
+   "Cadeira: 98 cm de altura × 40 cm de largura × 46 cm de profundidade",
+   "Mesa 4 lugares: 110 × 80 cm, 80 cm de altura",
+   "Mesa 6 lugares: 160 × 80 cm, 80 cm de altura",
+   "Não confundir com a Mesa Itália de granito (Aço Coelho)"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "4-cadeiras",
+    "name": "4 cadeiras · madeira e assento marrom",
+    "color": "#c89463",
+    "image": "assets/catalogo/manoval-italia.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 110,
+     "altura": 80,
+     "profundidade": 80
+    },
+    "atributos": {
+     "lugares": "4",
+     "acabamento": "Madeira natural · assento marrom"
+    }
+   },
+   {
+    "id": "6-cadeiras",
+    "name": "6 cadeiras · madeira e assento marrom",
+    "color": "#c89463",
+    "image": "assets/catalogo/manoval-italia.jpg",
+    "imageTipo": "ilustrativa",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 160,
+     "altura": 80,
+     "profundidade": 80
+    },
+    "atributos": {
+     "lugares": "6",
+     "acabamento": "Madeira natural · assento marrom"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "medidas e material",
+    "arquivo": "flyer do fabricante (Manoval) enviado no grupo"
+   }
+  ]
+ },
+ {
+  "id": "mesa-nevada-manoval",
+  "ref": "NSC-321",
+  "fabricante": "Manoval",
+  "name": "Mesa Nevada com cadeiras estofadas",
+  "category": "jantar",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Conjunto de jantar Nevada da Manoval: estrutura 100% em madeira, tampo em MDF de 15 mm e cadeiras com assento e encosto estofados em tecido castanho. Elegante e confortável, com 4 ou 6 cadeiras.",
+  "details": [
+   "Estrutura 100% madeira de reflorestamento",
+   "Tampo em MDF 15 mm",
+   "Cadeiras com assento e encosto estofados, tecido castanho",
+   "Cadeira: 98 cm de altura × 40 cm de largura × 46 cm de profundidade",
+   "Mesa 4 lugares: 110 × 80 cm, 80 cm de altura",
+   "Mesa 6 lugares: 160 × 80 cm, 80 cm de altura",
+   "Cor: castanho"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "4-cadeiras",
+    "name": "4 cadeiras · castanho",
+    "color": "#8a5a3b",
+    "image": "assets/catalogo/manoval-nevada.jpg",
+    "imageTipo": "ilustrativa",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 110,
+     "altura": 80,
+     "profundidade": 80
+    },
+    "atributos": {
+     "lugares": "4",
+     "acabamento": "Castanho"
+    }
+   },
+   {
+    "id": "6-cadeiras",
+    "name": "6 cadeiras · castanho",
+    "color": "#8a5a3b",
+    "image": "assets/catalogo/manoval-nevada.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 160,
+     "altura": 80,
+     "profundidade": 80
+    },
+    "atributos": {
+     "lugares": "6",
+     "acabamento": "Castanho"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "medidas e material",
+    "arquivo": "flyer do fabricante (Manoval) enviado no grupo"
+   }
+  ]
+ },
+ {
+  "id": "kit-cozinha-duda-140",
+  "ref": "NSC-322",
+  "fabricante": "Poquema",
+  "name": "Kit de cozinha Duda 1,40 m",
+  "category": "cozinha",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Kit de cozinha Duda da Poquema em 1,40 m de largura: aéreo com 2 portas de correr ripadas, nichos laterais para potes e temperos, nicho central amplo para micro-ondas ou eletroportáteis e balcão com 3 portas e 1 gaveta, sobre pés. Organiza a cozinha inteira em uma só peça.",
+  "details": [
+   "Medidas: 140 cm de largura × 183 cm de altura × 40 cm de profundidade",
+   "Aéreo com 2 portas de correr ripadas",
+   "3 nichos laterais + nicho central aberto",
+   "Balcão com 3 portas e 1 gaveta",
+   "Pés altos que facilitam a limpeza",
+   "Estrutura em MDP (linha Duda)",
+   "Código do fabricante: A883"
+  ],
+  "images": [
+   {
+    "src": "assets/catalogo/poquema-kit-duda-140-ficha.jpg",
+    "tipo": "catalogo",
+    "alt": "Ficha do fabricante: medidas e opções de cor do Kit Duda 1,40 m"
+   }
+  ],
+  "variants": [
+   {
+    "id": "damasco-off-white",
+    "name": "Damasco ripado / Off White",
+    "color": "#c79a6b",
+    "image": "assets/catalogo/poquema-kit-duda-140.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 140,
+     "altura": 183,
+     "profundidade": 40
+    },
+    "atributos": {
+     "acabamento": "Damasco / Off White"
+    }
+   },
+   {
+    "id": "cinamomo-off-white",
+    "name": "Cinamomo / Off White",
+    "color": "#a8754a",
+    "image": "assets/catalogo/poquema-kit-duda-140.jpg",
+    "imageTipo": "ilustrativa",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 140,
+     "altura": 183,
+     "profundidade": 40
+    },
+    "atributos": {
+     "acabamento": "Cinamomo / Off White"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "medidas, código e cores",
+    "arquivo": "ficha do fabricante (Poquema A883) enviada no grupo"
+   },
+   {
+    "campo": "material da linha Duda",
+    "url": "https://www.pontofrio.com.br/cozinha-compacta-duda-em-mdp-5-portas-1-gaveta-poquema-branco-preto/p/1572760674"
+   }
+  ]
+ },
+ {
+  "id": "comoda-4g-poquema",
+  "ref": "NSC-323",
+  "fabricante": "Poquema",
+  "name": "Cômoda 4 gavetas Cinamomo",
+  "category": "quarto",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Cômoda 4 gavetas da Poquema (linha 867) na cor Cinamomo: compacta, com gavetas amplas em corrediças metálicas e puxadores em alça. Cabe em quartos pequenos e organiza roupas do dia a dia.",
+  "details": [
+   "Medidas: 59 cm de largura × 95 cm de altura × 40 cm de profundidade",
+   "4 gavetas com corrediças metálicas",
+   "Estrutura em MDP 12 mm",
+   "Puxadores em alça e pés de plástico",
+   "Cor: Cinamomo",
+   "Código do fabricante: A867"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "cinamomo",
+    "name": "Cinamomo",
+    "color": "#a8754a",
+    "image": "assets/catalogo/comoda-4g-cinamon.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 59,
+     "altura": 95,
+     "profundidade": 40
+    },
+    "atributos": {
+     "acabamento": "Cinamomo"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "medidas e código",
+    "arquivo": "ficha do fabricante (Poquema A867) enviada no grupo"
+   },
+   {
+    "campo": "material e corrediças",
+    "url": "https://www.extra.com.br/comoda-867-4-gavetas-com-armario-multiuso-2-portas-pequeno-castanho-off-white-poquema/p/1572957820"
+   }
+  ]
+ },
+ {
+  "id": "comoda-gavetas-porta-ripada",
+  "ref": "NSC-324",
+  "fabricante": "Premoli (distribuidora)",
+  "name": "Cômoda com 4 gavetas e porta ripada",
+  "category": "quarto",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Cômoda moderna em Damasco com frentes Off White: 4 gavetas amplas e 1 porta ripada com espaço interno, puxadores em alça grafite e pés quadrados. O ripado dá um toque atual ao quarto.",
+  "details": [
+   "4 gavetas com puxadores em alça grafite",
+   "1 porta com frente ripada",
+   "Pés quadrados",
+   "Cores: Damasco / Off White / ripado",
+   "Medidas: confirme com a equipe pelo WhatsApp"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "damasco-off-white",
+    "name": "Damasco / Off White · ripado",
+    "color": "#c79a6b",
+    "image": "assets/catalogo/comoda-4-gavetas-porta-ripada.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Damasco / Off White"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   },
+   {
+    "campo": "foto",
+    "arquivo": "imagem da Premoli Distribuidora"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "portas e gavetas",
+    "nota": "A legenda diz \"4 portas 2 gavetas\", mas a foto mostra 4 gavetas e 1 porta. Cadastrado pela foto; confirmar com a loja. Fabricante e medidas não encontrados."
+   }
+  ]
  }
 ];
 
@@ -1583,5 +2060,74 @@ export const produtosAtualizados = [
   ],
   "fabricante": "Panan",
   "description": "Cômoda Malu da Panan, 100% MDF, com 4 gavetas grandes e 1 porta com prateleiras internas, ótima para sapatos e bolsas. Compacta, pensada para quartos menores."
+ },
+ {
+  "id": "kit-cozinha-dora",
+  "ref": "NSC-155",
+  "fabricante": "Poquema",
+  "name": "Kit de cozinha Dora com balcão",
+  "category": "cozinha",
+  "description": "Conjunto Dora com aéreos ripados, balcão e espaço para fogão e micro-ondas. Monta uma cozinha completa em um só pedido.",
+  "details": [
+   "Aéreos e balcão",
+   "Espaço para micro-ondas"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "damasco-off-white",
+    "name": "Damasco ripado / Off White",
+    "color": "#c79a6b",
+    "image": "assets/catalogo/web-000584.jpg",
+    "imageTipo": "catalogo",
+    "sku": "000584",
+    "descricaoLoja": "680.48 COZ.DORA CONJ.C/BALCAO DM RP/OFF",
+    "preco": null,
+    "parcelado": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Damasco / Off White"
+    }
+   },
+   {
+    "id": "damasco-off-conjunto",
+    "name": "Damasco / Off White · conjunto com balcão",
+    "color": "#c8a27a",
+    "image": "assets/catalogo/web-000585.jpg",
+    "imageTipo": "catalogo",
+    "sku": "000585",
+    "descricaoLoja": "680.49 COZ.DORA CONJ.C/BALCAO DM/OFF",
+    "preco": null,
+    "parcelado": null,
+    "estoque": 3,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Damasco / Off White"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "foto Damasco ripado / Off White",
+    "codigo": "000584",
+    "url": "https://www.extra.com.br/kit-cozinha-dora-com-balcao-damasco-ripado-off-white-poquema/p/1576374091"
+   },
+   {
+    "campo": "foto Damasco / Off White · conjunto com balcão",
+    "codigo": "000585",
+    "url": "https://www.unnishop.com.br/680-49-coz-dora-conj-cbalcao-dmoff-a68049001-poquema?srsltid=AYCX9vL59K_OPGrEoxe8UhoEtUuHhHhjAXb9oSIJUCTkqenDsRyLjXpW"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "fotos, nome, cores e fabricante",
+    "arquivo": "grupo Produtos no WhatsApp (10/12/2026)"
+   }
+  ],
+  "novidade": true,
+  "tag": "Novidade"
  }
 ];
