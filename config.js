@@ -55,3 +55,7 @@ export const campanhas = [
     ofertas: []
   }
 ];
+
+// Métricas de visitas (Google Analytics 4). Crie a propriedade em analytics.google.com e cole aqui o código "G-XXXXXXX".
+// Vazio = nenhuma métrica é coletada.
+export const metricas = {googleAnalytics: ''};

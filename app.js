@@ -1,10 +1,10 @@
-import {modo, loja, entrega, pagamento, campanhas} from './config.js?v=17';
-import {products as produtosBase} from './catalogo.js?v=17';
-import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=17';
+import {modo, loja, entrega, pagamento, campanhas, metricas} from './config.js?v=18';
+import {products as produtosBase} from './catalogo.js?v=18';
+import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=18';
 import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, cm, pendencias, galeria, cotar, faseCampanha,
-  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=17';
-import {animarPagina} from './movimento.js?v=17';
-import {carregarCatalogoRemoto} from './loja/remoto.js?v=17';
+  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=18';
+import {animarPagina} from './movimento.js?v=18';
+import {carregarCatalogoRemoto} from './loja/remoto.js?v=18';
 carregarCatalogoRemoto(atualizarDoBanco);
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -37,6 +37,39 @@ let cidadeEntrega = ls.get('conceicao-cidade', '');
   const saved = ls.get('conceicao-orcamento-v1', []);
   if (Array.isArray(saved)) cart = saved.filter(i => i && acharVariante(productById(i.id), i.variant) && Number.isInteger(i.qty) && i.qty > 0 && i.qty <= 99).slice(0, 40);
 }
+// ---------- favoritos, vistos e métricas ----------
+const listaIds = k => (ls.get(k, []) || []).filter(x => typeof x === 'string' && /^[\w-]{1,80}$/.test(x));
+let favoritos = listaIds('conceicao-favoritos').slice(0, 100), vistos = listaIds('conceicao-vistos').slice(0, 12);
+const ehFavorito = id => favoritos.includes(id);
+function atualizarFav() { $$('.fav-count').forEach(el => { el.textContent = favoritos.length; el.hidden = !favoritos.length; }); }
+function alternarFavorito(id) {
+  const p = productById(id); if (!p) return;
+  favoritos = ehFavorito(id) ? favoritos.filter(x => x !== id) : [id, ...favoritos].slice(0, 100);
+  ls.set('conceicao-favoritos', favoritos); atualizarFav();
+  const on = ehFavorito(id);
+  $$('[data-fav="' + id + '"]').forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Remover dos favoritos: ' : 'Salvar nos favoritos: ') + p.name); });
+  toast(on ? 'Salvo nos seus favoritos.' : 'Removido dos favoritos.'); evento(on ? 'favoritar' : 'desfavoritar', {item_id: id});
+  if ((location.hash.split('?')[0]) === '#/favoritos') route(true);
+}
+const botaoFav = (p, extra = '') => '<button type="button" class="fav-toggle' + extra + '" data-fav="' + p.id + '" aria-pressed="' + ehFavorito(p.id) + '" aria-label="' + (ehFavorito(p.id) ? 'Remover dos favoritos: ' : 'Salvar nos favoritos: ') + esc(p.name) + '">' + icon('heart') + '</button>';
+function marcarVisto(id) { vistos = [id, ...vistos.filter(x => x !== id)].slice(0, 12); ls.set('conceicao-vistos', vistos); }
+// Métricas (Google Analytics 4): só liga quando a loja preencher o código em config.js.
+function evento(nome, dados = {}) { try { window.gtag?.('event', nome, dados); } catch {} }
+if (metricas?.googleAnalytics && /^G-[A-Z0-9]{4,15}$/.test(metricas.googleAnalytics)) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + metricas.googleAnalytics; document.head.append(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', metricas.googleAnalytics, {anonymize_ip: true});
+}
+// Página leve com foto para o WhatsApp (gerada por ferramentas/paginas-produtos.mjs); produto só do banco usa o link normal.
+let comPagina;
+const linkCompartilhar = p => (comPagina ||= new Set(produtosBase.filter(x => (x.vitrine ?? idsLoja.has(x.id)) && !x.demo).map(x => x.id))).has(p.id) ? loja.canonico + 'p/' + encodeURIComponent(p.id) + '.html' : loja.canonico + '#/produto/' + encodeURIComponent(p.id);
+async function compartilhar(p) {
+  const url = linkCompartilhar(p), dados = {title: p.name, text: p.name + ' na ' + loja.nome, url};
+  evento('share', {item_id: p.id, method: navigator.share ? 'sistema' : 'copiar'});
+  if (navigator.share) { try { await navigator.share(dados); return; } catch (e) { if (e?.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('Link copiado. É só colar no WhatsApp.'); } catch { window.open('https://wa.me/?text=' + encodeURIComponent(p.name + ' ' + url), '_blank', 'noopener'); }
+}
+
 function saveCart() { ls.set('conceicao-orcamento-v1', cart); updateCartCount(); }
 function updateCartCount() { const total = cart.reduce((n, i) => n + i.qty, 0); $$('.cart-count').forEach(el => el.textContent = total); $('.cart-trigger').setAttribute('aria-label', 'Abrir carrinho, ' + total + (total === 1 ? ' item' : ' itens')); }
 function toast(text) { const el = $('#toast'); el.textContent = text; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200); }
@@ -53,11 +86,11 @@ function card(p) {
   const v = p.variants.find(x => disponibilidade(x).codigo !== 'esgotado') || p.variants[0];
   const disp = disponibilidade(v);
   const badge = v.campanha ? '<span class="card-badge campaign">' + esc(v.nomeCampanha) + '</span>' : p.demo ? '<span class="card-badge demo">Demonstração</span>' : disp.codigo === 'esgotado' ? '<span class="card-badge">Esgotado</span>' : blackGeral() ? '<span class="card-badge campaign">' + esc(blackGeral().nome) + '</span>' : p.tag ? '<span class="card-badge">' + esc(p.tag) + '</span>' : '';
-  return '<article class="product-card' + (economia ? '' : ' reveal') + '"><a class="product-cover" href="#/produto/' + p.id + '?cor=' + v.id + '">' +
+  return '<article class="product-card' + (economia ? '' : ' reveal') + '">' + botaoFav(p) + '<a class="product-cover" href="#/produto/' + p.id + '?cor=' + v.id + '">' +
     '<img' + ((v.imageTipo === 'catalogo' || v.imageTipo === 'ilustrativa') ? ' class="foto-catalogo"' : '') + ' src="' + v.image + '" alt="' + esc(p.name + ' — ' + v.name) + '" loading="lazy" decoding="async" width="1536" height="1024">' + badge + '</a>' +
     '<div class="product-meta"><span>' + categoryName(p.category) + '</span><small>' + esc(p.fabricante || p.ref) + '</small></div>' +
     '<a class="product-title" href="#/produto/' + p.id + '?cor=' + v.id + '">' + esc(p.name) + '</a>' + precoHtml(v, true) +
-    '<div class="product-card-foot"><div class="color-dots" aria-label="' + p.variants.length + (p.variants.length === 1 ? ' opção' : ' opções') + '">' + p.variants.filter(x => x.color !== '#d9d2c5').map(x => '<span style="--swatch:' + x.color + '" title="' + esc(x.name + (x.demo ? ' — simulação' : '')) + '"></span>').join('') + '<small>' + p.variants.length + (p.variants.length === 1 ? ' opção' : ' opções') + '</small></div><a class="round-link" href="#/produto/' + p.id + '?cor=' + v.id + '" aria-label="Ver ' + esc(p.name) + '">' + icon('plus') + '</a></div></article>';
+    '<div class="product-card-foot"><div class="color-dots" aria-label="' + p.variants.length + (p.variants.length === 1 ? ' opção' : ' opções') + '">' + p.variants.filter(x => x.color !== '#d9d2c5').map(x => '<span style="--swatch:' + x.color + '" title="' + esc(x.name + (x.demo ? ' — simulação' : '')) + '"></span>').join('') + '<small>' + p.variants.length + (p.variants.length === 1 ? ' opção' : ' opções') + '</small></div></div><button type="button" class="card-consultar" data-ask-card="' + p.id + '" data-variant-id="' + v.id + '">' + icon('whatsapp') + ' Consultar</button></article>';
 }
 function categoryCard(c, n) { return '<a class="category-tile" href="#/catalogo?categoria=' + c.id + '"><img src="' + c.image + '" alt="" loading="lazy" decoding="async" width="640" height="800"><div><span>0' + (n + 1) + '</span><h3>' + c.name + '</h3><p>' + c.note + '</p></div><span class="category-arrow">' + icon('diagonal') + '</span>' + (c.demo ? '<small class="image-demo">Imagem ilustrativa</small>' : '') + '</a>'; }
 const searchForm = (valor = '') => '<form class="quick-search" role="search" action="#/catalogo" data-search-form><label class="search-field">' + icon('search') + '<span class="sr-only">Buscar produtos</span><input name="busca" type="search" placeholder="Buscar sofá, cama, guarda-roupa…" enterkeyhint="search" value="' + esc(valor) + '" autocomplete="off"></label><button class="button dark" type="submit">Buscar</button></form>';
@@ -91,14 +124,14 @@ function buscar(lista, busca) { const r = lista.filter(p => bateBusca(p, busca))
 // Página inicial: uma prateleira por ambiente, na ordem em que o cliente costuma procurar, com as peças mais bonitas primeiro.
 const ORDEM_PRATELEIRAS = ['estofados', 'sala', 'jantar', 'quarto', 'cozinha', 'colchoes', 'complementos', 'eletros'];
 const beleza = p => pontos(p) * 2 + (p.variants[0]?.imageTipo === 'catalogo' ? 2 : 0) + Math.min((p.images || []).length, 3) + Math.min(p.variants.length, 3) / 3;
-function prateleiras(vitrine) {
+function prateleiras(vitrine, extras = []) {
   const cats = [...ORDEM_PRATELEIRAS.map(id => categoriasVisiveis.find(c => c.id === id)).filter(Boolean), ...categoriasVisiveis.filter(c => !ORDEM_PRATELEIRAS.includes(c.id))];
   const novas = vitrine.filter(p => p.novidade);
-  return '<section class="section prateleiras" aria-label="Produtos por ambiente">' + [...(novas.length ? [{id: 'novidades', name: 'Novidades', link: '#/catalogo?novidades=1', eyebrow: 'ACABOU DE CHEGAR'}] : []), ...cats].map(c => {
-    const todos = c.id === 'novidades' ? novas : vitrine.filter(p => p.category === c.id);
+  return '<section class="section prateleiras" aria-label="Produtos por ambiente">' + [...(novas.length ? [{id: 'novidades', name: 'Novidades', link: '#/catalogo?novidades=1', eyebrow: 'ACABOU DE CHEGAR'}] : []), ...extras, ...cats].map(c => {
+    const todos = c.lista || (c.id === 'novidades' ? novas : vitrine.filter(p => p.category === c.id));
     const link = c.link || '#/catalogo?categoria=' + c.id;
     if (!todos.length) return '';
-    const lista = todos.map((p, i) => [p, i]).sort((a, b) => beleza(b[0]) - beleza(a[0]) || a[1] - b[1]).slice(0, 10).map(x => x[0]);
+    const lista = c.lista ? todos.slice(0, 10) : todos.map((p, i) => [p, i]).sort((a, b) => beleza(b[0]) - beleza(a[0]) || a[1] - b[1]).slice(0, 10).map(x => x[0]);
     const id = 'prateleira-' + c.id;
     return '<div class="prateleira' + (c.eyebrow ? ' prateleira-novidades' : '') + '"><div class="prateleira-topo"><div><p class="eyebrow">' + (c.eyebrow ? c.eyebrow + ' · ' : '') + todos.length + (todos.length === 1 ? ' PRODUTO' : ' PRODUTOS') + '</p><h2>' + c.name + '</h2></div>' +
       '<div class="prateleira-acoes"><a class="text-link" href="' + link + '">Ver todos ' + icon('arrow') + '</a>' +
@@ -129,24 +162,19 @@ function home() {
   const ofertas = catalogo.filter(p => p.variants.some(v => v.precoDe && v.preco != null && v.precoDe > v.preco));
   const vitrine = catalogo.filter(naVitrine);
   const conta = id => vitrine.filter(p => p.category === id).length;
-  main.innerHTML = '<section class="home-search orbita"><div class="orbita-selo" aria-hidden="true"><img src="assets/simbolo.jpg" alt="" width="256" height="256"></div><div class="orbita-conteudo"><p class="eyebrow">MÓVEIS & ELETROS EM LAGOA DO OURO – PE</p><h2 class="home-title"><span class="sr-only">O que você procura para a sua casa?</span><span aria-hidden="true">O que você procura<br>para a sua <em data-roda="casa?|sala?|cozinha?|quarto?|varanda?">casa?</em></span></h2>' + searchForm() +
-  '<nav class="category-chips" aria-label="Categorias">' + categoriasVisiveis.map(c => '<a href="#/catalogo?categoria=' + c.id + '">' + c.name + ' <small>' + conta(c.id) + '</small></a>').join('') + '</nav>' +
-  '<div class="orbita-numeros"><span><b data-conta="' + vitrine.length + '">' + vitrine.length + '</b> produtos no catálogo</span><span><b data-conta="' + categoriasVisiveis.length + '">' + categoriasVisiveis.length + '</b> ambientes</span><span><b>WhatsApp</b> preço, entrega e disponibilidade</span></div></div></section>' +
-  '<div class="faixa" aria-hidden="true"><div class="faixa-trilho">' + [0, 1].map(() => '<span>' + categoriasVisiveis.map(c => c.name).concat(['Compra pelo WhatsApp', 'Lagoa do Ouro – PE', camp?.fase === 'ativa' ? esc(camp.nome) : 'Uma casa com a sua essência']).map(t => '<i>' + t + '</i>').join('<em>✦</em>') + '<em>✦</em></span>').join('') + '</div></div>' + campaignBanner(camp) +
-  (ofertas.length ? '<section class="section offers"><div class="section-heading"><div><p class="eyebrow">' + (camp?.fase === 'ativa' ? esc(camp.nome).toUpperCase() + ' · ATÉ ' + dataCurta(camp.fim) : 'OFERTAS VIGENTES') + '</p><h2>Ofertas<br><em>de agora.</em></h2></div><a class="text-link" href="#/promocoes">Ver todas as ofertas ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + ofertas.slice(0, 4).map(card).join('') + '</div></section>' : '') +
-  prateleiras(vitrine) +
-  '<div class="banda-escura"><section class="section home-rooms"><div class="section-heading"><div><p class="eyebrow">NAVEGUE POR AMBIENTE</p><h2>Escolha o <em>ambiente.</em></h2></div><a class="text-link" href="#/catalogo">Ver todos os produtos ' + icon('arrow') + '</a></div><div class="room-grid">' +
-  categoriasVisiveis.map(c => '<a class="room-tile" href="#/catalogo?categoria=' + c.id + '"><img src="' + c.image + '" alt="" loading="lazy" decoding="async" width="640" height="480"><span><b>' + c.name + '</b><small>' + conta(c.id) + ' produtos</small></span></a>').join('') + '</div></section></div>' +
-  '<section class="editorial-hero"><div class="hero-slides">' +
-  [{img: 'assets/jantar.jpg', title: 'Para reunir.<br>Para viver.<br><em>Para ser seu.</em>', label: 'ENCONTROS QUE VIRAM MEMÓRIAS', category: 'jantar', item: 'Sala de jantar'},
-   {img: 'assets/sofa.jpg', title: 'O melhor lugar<br>do mundo?<br><em>A sua casa.</em>', label: 'CONFORTO EM CADA DETALHE', category: 'estofados', item: 'Estofados'},
-   {img: 'assets/quarto.jpg', title: 'Desacelere.<br>Seu descanso<br><em>começa aqui.</em>', label: 'SEU REFÚGIO PARTICULAR', category: 'quarto', item: 'Quarto'}].map((s, i) => '<article class="hero-slide ' + (i === 0 ? 'active' : '') + '" aria-hidden="' + (i !== 0) + '"><img src="' + s.img + '" alt="' + s.item + ' (ambientação ilustrativa)" width="1536" height="1024" loading="lazy"><div class="hero-scrim"></div><div class="hero-copy"><p class="eyebrow">' + s.label + '</p><h1>' + s.title + '</h1><p>Móveis, eletros e escolhas que fazem<br>a casa ter a sua essência.</p><a class="button gold" href="#/catalogo?categoria=' + s.category + '" ' + (i ? 'tabindex="-1"' : '') + '>Ver ' + s.item.toLowerCase() + ' ' + icon('arrow') + '</a></div></article>').join('') +
-  '</div><div class="hero-bottom"><span>CONCEIÇÃO · MÓVEIS & ELETROS</span><div class="hero-controls"><button data-hero-prev class="icon-button" aria-label="Ambiente anterior">' + icon('arrow') + '</button><span id="slide-number" aria-live="polite">01 / 03</span><button data-hero-next class="icon-button" aria-label="Próximo ambiente">' + icon('arrow') + '</button><button data-hero-pause aria-label="Pausar apresentação" class="pause-button">Pausar</button></div></div></section>' +
-  '<section class="manifesto"><p class="eyebrow">A NOSSA LOJA</p><p class="manifesto-texto" data-manifesto>Uma casa com a sua essência começa por uma boa conversa. Aqui você vê de perto, escolhe a cor, confere a medida e leva para casa o móvel que combina com a sua família.</p></section>' +
-  '<section class="process section"><div class="section-heading"><div><p class="eyebrow">DO PRIMEIRO OLHAR À SUA CASA</p><h2>Escolha com calma.<br><em>Compre do seu jeito.</em></h2></div></div><div class="process-grid"><article><span>01</span><h3>Encontre o produto</h3><p>Busque pelo nome ou navegue pelos ambientes. Veja fotos, cores e opções.</p></article><article><span>02</span><h3>Monte o seu pedido</h3><p>Escolha cor, tamanho e quantidade e adicione ao pedido.</p></article><article><span>03</span><h3>Finalize no WhatsApp</h3><p>A loja confirma preço, entrega e pagamento' + (pagamentoAtivo ? ', ou pague online com Pix ou cartão' : '') + '.</p></article></div><button class="button whatsapp-button process-wa" data-wa-text="Olá! Vim pelo site da loja e gostaria de atendimento.">' + icon('whatsapp') + ' Falar com a loja agora</button></section>' +
-  '<section class="vip-banner"><div><p class="eyebrow">FIQUE POR DENTRO, EM PRIMEIRA MÃO</p><h2>Um lugar na nossa<br><em>lista de novidades.</em></h2><p>Entre no grupo VIP e acompanhe o que chega à loja.</p></div><a class="button gold" href="' + loja.grupoVip + '" target="_blank" rel="noopener">Entrar no grupo VIP ' + icon('whatsapp') + '</a><span class="vip-monogram" aria-hidden="true">C</span></section>' +
-  '<section class="store-teaser section"><img src="assets/logo.jpg" width="1254" height="1254" alt="Logo oficial Nossa Senhora da Conceição" loading="lazy"><div><p class="eyebrow">DE LAGOA DO OURO, PARA A SUA CASA</p><h2>Prazer,<br><em>Conceição.</em></h2><p>Na nossa loja, sua escolha começa com uma boa conversa. Conheça os detalhes de perto e descubra possibilidades para o seu lar.</p><a class="text-link" href="#/loja">Conheça a loja e venha nos visitar ' + icon('arrow') + '</a></div></section>';
-  heroIndex = 0; heroPaused = economia; setHeroPause(); startHero();
+  const capa = id => vitrine.filter(p => p.category === id && p.variants[0]?.imageTipo !== 'ilustrativa').sort((x, y) => beleza(y) - beleza(x))[0]?.variants[0]?.image || categories.find(c => c.id === id)?.image;
+  const vistosLista = vistos.map(productById).filter(p => p && naVitrine(p));
+  const extras = vistosLista.length >= 2 ? [{id: 'vistos', name: 'Vistos por você', link: '#/catalogo', eyebrow: 'CONTINUE DE ONDE PAROU', lista: vistosLista}] : [];
+  main.innerHTML = '<h1 class="sr-only">Nossa Senhora da Conceição: móveis e eletros em Lagoa do Ouro – PE</h1>' +
+  '<section class="atalhos" aria-label="Categorias"><div class="atalhos-trilho">' +
+  categoriasVisiveis.filter(c => conta(c.id)).map(c => '<a class="atalho" href="#/catalogo?categoria=' + c.id + '"><span class="atalho-foto"><img src="' + capa(c.id) + '" alt="" width="160" height="160" loading="lazy" decoding="async"></span><b>' + c.name + '</b><small>' + conta(c.id) + ' produtos</small></a>').join('') + '</div></section>' +
+  campaignBanner(camp) +
+  (ofertas.length ? '<section class="section offers"><div class="section-heading"><div><p class="eyebrow">' + (camp?.fase === 'ativa' ? esc(camp.nome).toUpperCase() + ' · ATÉ ' + dataCurta(camp.fim) : 'OFERTAS VIGENTES') + '</p><h2>Ofertas de agora</h2></div><a class="text-link" href="#/promocoes">Ver todas ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + ofertas.slice(0, 4).map(card).join('') + '</div></section>' : '') +
+  '<ul class="beneficios" aria-label="Como funciona"><li>' + icon('whatsapp') + '<span><b>Atendimento no WhatsApp</b>Preço e disponibilidade na hora</span></li><li>' + icon('store') + '<span><b>Retire na loja</b>Rua do Progresso, Centro</span></li><li>' + icon('truck') + '<span><b>Entrega na região</b>Frete combinado no atendimento</span></li><li>' + icon('ruler') + '<span><b>Fotos e medidas</b>Confira se cabe antes de comprar</span></li></ul>' +
+  prateleiras(vitrine, extras) +
+  '<section class="loja-faixa section"><article><p class="eyebrow">VISITE A LOJA</p><h2>' + esc(loja.enderecoLinhas[0]) + '</h2><p>' + loja.enderecoLinhas.slice(1, 2).map(esc).join('') + '<br>' + loja.horarios.map(esc).join('<br>') + '</p><a class="button dark" href="' + loja.mapa + '" target="_blank" rel="noopener">' + icon('pin') + ' Como chegar</a></article>' +
+  '<article><p class="eyebrow">GRUPO VIP NO WHATSAPP</p><h2>Novidades em primeira mão</h2><p>Entre no grupo e veja o que chega à loja antes de todo mundo.</p><a class="button whatsapp-button" href="' + loja.grupoVip + '" target="_blank" rel="noopener">' + icon('whatsapp') + ' Entrar no grupo VIP</a></article>' +
+  '<article><p class="eyebrow">DÚVIDAS</p><h2>Entrega, montagem e garantia</h2><p>As respostas para as perguntas mais comuns antes de comprar.</p><a class="button light" href="#/duvidas">Ver dúvidas frequentes ' + icon('arrow') + '</a></article></section>';
 }
 function setHero(index) {
   const slides = $$('.hero-slide'); if (!slides.length) return; heroIndex = (index + slides.length) % slides.length;
@@ -210,12 +238,67 @@ function productPage(id, params) {
   main.innerHTML = '<div class="product-breadcrumb crumb"><a href="#/">Início</a><span>/</span><a href="#/catalogo?categoria=' + p.category + '">' + categoryName(p.category) + '</a><span>/</span><span>' + esc(p.name) + '</span></div>' +
   '<section class="product-detail"><div class="product-gallery" id="gallery"></div>' +
   '<div class="product-info"><p class="eyebrow">' + categoryName(p.category) + ' <span>' + (p.fabricante ? esc(p.fabricante) : 'CÓD. ' + esc(p.ref)) + '</span></p><h1>' + esc(p.name) + '</h1>' +
+  '<div class="produto-acoes">' + botaoFav(p, ' com-texto') + '<button type="button" class="button light share-button" data-share>' + icon('share') + ' Compartilhar</button></div>' +
   '<div id="buy-zone"></div>' +
-  '<div class="product-accordions"><details open><summary>Sobre esta peça ' + icon('plus') + '</summary><p class="product-description">' + esc(p.description) + '</p><ul>' + p.details.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul></details><details><summary>Entrega, retirada e pagamento ' + icon('plus') + '</summary><ul><li>' + esc(entrega.retirada.texto) + (entrega.retirada.confirmada ? '' : ' — condições a confirmar com a equipe') + '.</li><li>' + esc(entrega.domicilio.texto) + '.</li><li>' + (pagamentoAtivo ? 'Pagamento online por ' + pagamento.metodos.join(' ou ') + (teste ? ' (ambiente de testes)' : '') + ', ou combine pelo WhatsApp.' : 'Formas de pagamento combinadas pelo WhatsApp ou na loja.') + '</li></ul></details></div><a class="text-link visit-product" href="#/loja">' + icon('pin') + ' Prefere ver de perto? Visite a loja ' + icon('arrow') + '</a></div></section>' +
-  '<div class="sticky-buy" id="sticky-buy"></div>' +
-  '<section class="section related"><div class="section-heading"><div><p class="eyebrow">CONTINUE A SUA ESCOLHA</p><h2>Outras possibilidades<br><em>para a sua casa.</em></h2></div><a class="text-link" href="#/catalogo">Voltar ao catálogo ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + catalogo.filter(x => x.id !== p.id && !x.demo).slice(0, 4).map(card).join('') + '</div></section>';
+  '<div class="product-accordions"><details open><summary>Ficha técnica ' + icon('plus') + '</summary>' + fichaTecnica(p) + '</details><details open><summary>Sobre esta peça ' + icon('plus') + '</summary><p class="product-description">' + esc(p.description) + '</p><ul>' + p.details.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul></details><details><summary>Entrega, retirada e pagamento ' + icon('plus') + '</summary><ul><li>' + esc(entrega.retirada.texto) + (entrega.retirada.confirmada ? '' : ' — condições a confirmar com a equipe') + '.</li><li>' + esc(entrega.domicilio.texto) + '.</li><li>' + (pagamentoAtivo ? 'Pagamento online por ' + pagamento.metodos.join(' ou ') + (teste ? ' (ambiente de testes)' : '') + ', ou combine pelo WhatsApp.' : 'Formas de pagamento combinadas pelo WhatsApp ou na loja.') + '</li></ul></details></div><a class="text-link visit-product" href="#/loja">' + icon('pin') + ' Prefere ver de perto? Visite a loja ' + icon('arrow') + '</a></div></section>' +
+  '<div class="sticky-buy" id="sticky-buy"></div>';
+  relacionados(p);
   renderVariant();
   document.title = p.name + ' | Nossa Senhora da Conceição';
+  marcarVisto(p.id); evento('view_item', {item_id: p.id, item_name: p.name, item_category: p.category});
+}
+// Ficha técnica no mesmo formato para todas as peças; o que a ficha não informa vira "consulte a loja".
+function fichaTecnica(p) {
+  const achar = re => p.details.find(d => re.test(normal(d)));
+  const medidas = [...new Set(p.variants.map(v => medidasTexto(v.medidas)).filter(Boolean))];
+  const linhas = [['Código', p.ref], ['Fabricante', p.fabricante || 'Consulte a loja'], ['Ambiente', categoryName(p.category)],
+    ['Opções', p.variants.map(v => v.name).join('; ')],
+    ['Medidas (L × A × P)', medidas.length ? medidas.join(' · ') : 'Consulte a loja'],
+    ['Material', (achar(/mdf|mdp|madeira|aco|granito|tecido|suede|espuma|vidro|metal|plastico|napa|linho/) || 'Consulte a loja')],
+    ['Montagem', achar(/montag|montad/) || 'Consulte a loja'],
+    ['Garantia', achar(/garantia/) || 'Garantia do fabricante: consulte o prazo']];
+  return '<dl class="ficha">' + linhas.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>';
+}
+const COMBINA = {jantar: ['sala', 'complementos'], quarto: ['colchoes', 'complementos'], colchoes: ['quarto'], estofados: ['sala', 'complementos'], sala: ['estofados', 'complementos'], cozinha: ['eletros', 'jantar'], eletros: ['cozinha'], complementos: ['sala', 'quarto']};
+function trilho(id, titulo, eyebrow, lista, link) {
+  if (!lista.length) return '';
+  return '<div class="prateleira"><div class="prateleira-topo"><div><p class="eyebrow">' + eyebrow + '</p><h2>' + titulo + '</h2></div><div class="prateleira-acoes">' + (link ? '<a class="text-link" href="' + link + '">Ver todos ' + icon('arrow') + '</a>' : '') +
+    '<button class="seta" data-prateleira="' + id + '" data-dir="-1" aria-label="Voltar em ' + titulo + '">' + icon('arrow') + '</button><button class="seta" data-prateleira="' + id + '" data-dir="1" aria-label="Avançar em ' + titulo + '">' + icon('arrow') + '</button></div></div><div class="prateleira-trilho" id="' + id + '" tabindex="-1">' + lista.map(card).join('') + '</div></div>';
+}
+function relacionados(p) {
+  const vitrine = catalogo.filter(x => naVitrine(x) && x.id !== p.id && !x.demo);
+  const parecidos = vitrine.filter(x => x.category === p.category).sort((a, b) => (b.fabricante === p.fabricante) - (a.fabricante === p.fabricante) || beleza(b) - beleza(a)).slice(0, 10);
+  const combina = (COMBINA[p.category] || []).flatMap(c => vitrine.filter(x => x.category === c).sort((a, b) => beleza(b) - beleza(a)).slice(0, 5)).slice(0, 10);
+  const vistosLista = vistos.filter(id => id !== p.id).map(productById).filter(x => x && naVitrine(x)).slice(0, 10);
+  main.insertAdjacentHTML('beforeend', '<section class="section prateleiras relacionados">' +
+    trilho('rel-parecidos', 'Você também pode gostar', categoryName(p.category).toUpperCase(), parecidos, '#/catalogo?categoria=' + p.category) +
+    trilho('rel-combina', 'Combina com esta peça', 'MONTE O AMBIENTE', combina) +
+    trilho('rel-vistos', 'Vistos por você', 'CONTINUE DE ONDE PAROU', vistosLista) + '</section>');
+}
+function favoritosPage() {
+  const lista = favoritos.map(productById).filter(Boolean);
+  const msg = 'Olá! Separei estes produtos no site da loja e gostaria de saber preço e disponibilidade:\n\n' + lista.map((p, i) => (i + 1) + '. ' + p.name + ' (' + p.ref + ')\n' + linkCompartilhar(p)).join('\n') ;
+  main.innerHTML = '<section class="section favoritos-page"><div class="crumb"><a href="#/">Início</a><span>/</span><span>Favoritos</span></div><div class="section-heading"><div><p class="eyebrow">' + lista.length + (lista.length === 1 ? ' PRODUTO SALVO' : ' PRODUTOS SALVOS') + '</p><h1>Meus favoritos</h1></div>' +
+    (lista.length ? '<button class="button whatsapp-button" data-wa-text="' + esc(msg) + '">' + icon('whatsapp') + ' Enviar lista pelo WhatsApp</button>' : '') + '</div>' +
+    (lista.length ? '<div class="product-grid">' + lista.map(card).join('') + '</div>' : '<div class="empty-state">' + icon('heart') + '<h3>Nenhum favorito ainda.</h3><p>Toque no coração das peças de que gostar para guardar aqui e mandar a lista para a loja de uma vez.</p><a class="button dark" href="#/catalogo">Ver produtos ' + icon('arrow') + '</a></div>') + '</section>';
+  document.title = 'Favoritos | Nossa Senhora da Conceição';
+}
+const DUVIDAS = [
+  ['Como faço para comprar?', 'Escolha a peça no site, selecione a cor ou a opção e toque em "Perguntar sobre este produto" ou adicione ao pedido. A mensagem chega pronta no WhatsApp da loja, e a equipe responde com preço, disponibilidade e entrega.'],
+  ['Por que o site não mostra os preços?', 'Preços e condições mudam com frequência. Para passar sempre o valor certo, a equipe informa o preço e as formas de pagamento direto no WhatsApp.'],
+  ['Vocês entregam?', 'Sim. Entregamos em Lagoa do Ouro e região. O frete depende do endereço e é combinado no atendimento antes de fechar a compra.'],
+  ['Posso retirar na loja?', 'Pode. A loja fica na ' + loja.enderecoLinhas[0] + ', ' + loja.enderecoLinhas[1] + '. Horários: ' + loja.horarios.join('; ') + '.'],
+  ['Os móveis vêm montados?', 'Depende da peça: muitos móveis chegam desmontados, com manual do fabricante. Pergunte no atendimento como funciona a montagem da peça que você escolheu.'],
+  ['Qual é a garantia?', 'Todos os produtos têm a garantia legal de 90 dias para defeitos (Código de Defesa do Consumidor) e a garantia do fabricante, que varia por marca. Guarde a nota fiscal.'],
+  ['Posso desistir da compra?', 'Em compras feitas fora da loja física, como pelo WhatsApp, você pode desistir em até 7 dias a partir do recebimento (art. 49 do Código de Defesa do Consumidor). Fale com a loja para combinar a devolução.'],
+  ['As cores das fotos são exatas?', 'As cores podem variar um pouco conforme a tela do celular. Quando a foto é apenas ilustrativa, isso aparece escrito na imagem. Se tiver dúvida, peça uma foto real pelo WhatsApp ou venha ver de perto.'],
+  ['Como sei se o móvel cabe na minha casa?', 'Na página de cada peça aparecem largura, altura e profundidade em centímetros. Use o botão "Será que cabe no meu espaço?" e informe as medidas do seu cômodo.'],
+  ['Quais são as formas de pagamento?', 'As formas de pagamento e o parcelamento são combinados no atendimento pelo WhatsApp ou na loja.']];
+function duvidasPage() {
+  main.innerHTML = '<section class="section duvidas-page"><div class="crumb"><a href="#/">Início</a><span>/</span><span>Dúvidas frequentes</span></div><p class="eyebrow">ANTES DE COMPRAR</p><h1>Dúvidas frequentes</h1><div class="duvidas">' +
+    DUVIDAS.map(([q, r], i) => '<details' + (i ? '' : ' open') + '><summary>' + esc(q) + icon('plus') + '</summary><p>' + esc(r) + '</p></details>').join('') +
+    '</div><div class="duvidas-fim"><p>Não encontrou a resposta?</p><button class="button whatsapp-button" data-wa-text="Olá! Tenho uma dúvida sobre a loja.">' + icon('whatsapp') + ' Perguntar no WhatsApp</button></div></section>';
+  document.title = 'Dúvidas frequentes | Nossa Senhora da Conceição';
 }
 function renderGallery() {
   const p = currentProduct, v = p.variants[selectedVariant], fotos = galeria(p, v);
@@ -266,12 +349,14 @@ async function open3d() {
 
 function storePage() {
   main.innerHTML = '<section class="store-page section"><div class="crumb"><a href="#/">Início</a><span>/</span><span>Contato e loja</span></div><div class="store-intro"><div><p class="eyebrow">NOSSA SENHORA DA CONCEIÇÃO</p><h1>De perto,<br><em>é ainda melhor.</em></h1><p>Uma boa escolha tem conversa, cuidado e atenção aos detalhes. Visite nossa loja para conhecer móveis e eletros para cada canto da sua casa.</p><a class="button whatsapp-button" href="' + loja.whatsapp + '" target="_blank" rel="noopener">' + icon('whatsapp') + ' Conversar no WhatsApp</a><span class="signature">Paulo e Joanny <small>À FRENTE DA NOSSA LOJA</small></span></div><img src="assets/logo.jpg" alt="Logo oficial Nossa Senhora da Conceição" width="1254" height="1254"></div><div class="store-information"><article>' + icon('pin') + '<p class="eyebrow">ENDEREÇO</p><h2>' + loja.enderecoLinhas[0].replace(', ', ',<br>') + '</h2><p>' + loja.enderecoLinhas.slice(1).join('<br>') + '</p><a class="button dark" href="' + loja.mapa + '" target="_blank" rel="noopener">Abrir localização ' + icon('diagonal') + '</a></article><article>' + icon('clock') + '<p class="eyebrow">HORÁRIOS</p><h2>Segunda<br>a sábado</h2><p>' + loja.horarios.join('<br>') + '</p><a class="text-link" href="' + loja.whatsapp + '" target="_blank" rel="noopener">Conversar com a loja ' + icon('whatsapp') + '</a></article></div></section>' +
+  '<section class="mapa-loja section"><iframe title="Mapa: ' + esc(loja.enderecoLinhas.join(', ')) + '" src="https://www.google.com/maps?q=' + encodeURIComponent(loja.enderecoLinhas.slice(0, 2).join(', ')) + '&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>' +
   '<section class="social-section section"><p class="eyebrow">NOS ENCONTRE TAMBÉM POR AQUI</p><h2>Inspiração que<br><em>acompanha você.</em></h2><div><a href="' + loja.instagram + '" target="_blank" rel="noopener">' + icon('instagram') + '<span><small>NO INSTAGRAM</small>@lojanossasra.daconceicao</span>' + icon('diagonal') + '</a><a href="' + loja.grupoVip + '" target="_blank" rel="noopener">' + icon('whatsapp') + '<span><small>NO WHATSAPP</small>Entre no grupo VIP</span>' + icon('diagonal') + '</a></div></section>';
 }
 function notFound() { main.innerHTML = '<section class="section empty-state"><h1>Vamos encontrar<br>uma nova inspiração?</h1><p>Este produto ou endereço não está no catálogo.</p><a class="button dark" href="#/catalogo">Explorar produtos ' + icon('arrow') + '</a></section>'; }
 
 // ---------- WhatsApp: sempre revisável antes de abrir ----------
 function openWhatsapp(texto, titulo) {
+  evento('whatsapp_abrir', {origem: titulo || ''});
   lastFocus = document.activeElement;
   $('#wa-title').textContent = titulo;
   $('#wa-text').value = texto;
@@ -328,7 +413,7 @@ const api = {
   },
   async local() {
     if (this.nucleoLocal) return this.nucleoLocal;
-    const {criarNucleo} = await import('./loja/pedidos.js?v=17');
+    const {criarNucleo} = await import('./loja/pedidos.js?v=18');
     this.nucleoLocal = criarNucleo({modo: 'teste', segredo: 'simulacao-no-navegador-0001',
       armazenamento: {async ler() { return ls.get('conceicao-simulacao-pagamentos', null); }, async gravar(s) { ls.set('conceicao-simulacao-pagamentos', s); }},
       provedor: {async criarCobranca(p) { return {url: '#/pagamento-teste/' + p.id, referencia: 'simulado'}; }}});
@@ -416,7 +501,7 @@ async function simulatedProviderPage(id) {
   main.dataset.order = p.id;
 }
 async function simulate(status) {
-  const {assinar} = await import('./loja/pedidos.js?v=17');
+  const {assinar} = await import('./loja/pedidos.js?v=18');
   const n = await api.local(), p = await n.consultar(main.dataset.order);
   const corpo = JSON.stringify({id: 'evt_' + Math.random().toString(36).slice(2), pedido: p.id, status, valor: p.total});
   const sig = await assinar('simulacao-no-navegador-0001', corpo);
@@ -467,16 +552,20 @@ function route(silencioso = false) {
   else if (camp) campaignPage(camp);
   else if (path.startsWith('/produto/')) productPage(decodeURIComponent(path.split('/')[2] || ''), params);
   else if (path === '/loja' || path === '/contato') { storePage(); document.title = 'Contato e loja | Nossa Senhora da Conceição'; }
+  else if (path === '/favoritos') favoritosPage();
+  else if (path === '/duvidas') duvidasPage();
   else if (path === '/checkout') checkoutPage();
   else if (path.startsWith('/pedido/')) orderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path.startsWith('/pagamento-teste/')) simulatedProviderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path === '/manutencao') maintenancePage();
-  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=17').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
+  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=18').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
   else if (path === '/' || !path) home();
   else notFound();
   document.body.dataset.rota = path.split('/')[1] || 'inicio';
-  const nav = path === '/catalogo' || path.startsWith('/produto/') ? 'catalog' : path === '/promocoes' || camp ? 'promos' : path === '/loja' || path === '/contato' ? 'store' : path === '/' ? 'home' : '';
+  const nav = (path === '/catalogo' && !params.get('categoria') && !params.has('novidades')) ? 'catalog' : path === '/promocoes' || camp ? 'promos' : path === '/loja' || path === '/contato' ? 'store' : path === '/' ? 'home' : '';
   $$('[data-nav]').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const catAtual = path === '/catalogo' ? (params.has('novidades') ? 'novidades' : params.get('categoria')) : path.startsWith('/produto/') ? productById(decodeURIComponent(path.split('/')[2] || ''))?.category : null;
+  $$('[data-cat]').forEach(a => { if (a.dataset.cat === catAtual) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const c = campanhaVisivel(); $$('[data-campaign-link]').forEach(a => { a.hidden = !c; if (c) { a.href = '#/' + c.slug; a.firstChild.textContent = c.nome + ' '; } });
   if (silencioso) { $$('.reveal', main).forEach(el => el.classList.add('in-view')); return; }
   window.scrollTo({top: 0, behavior: 'instant'}); if (!params.has('busca')) main.focus({preventScroll: true}); observeReveals(); animarPagina(main);
@@ -502,7 +591,10 @@ document.addEventListener('click', event => {
   if (el.matches('[data-variant]')) chooseVariant(Number(el.dataset.variant));
   if (el.matches('[data-photo]')) goPhoto(Number(el.dataset.photo));
   if (el.matches('[data-quantity]')) { productQuantity = Math.max(1, Math.min(99, productQuantity + Number(el.dataset.quantity))); $('#product-quantity').textContent = productQuantity; }
-  if (el.matches('[data-add-product]')) addProduct();
+  if (el.matches('[data-add-product]')) { addProduct(); evento('add_to_cart', {item_id: currentProduct?.id}); }
+  if (el.matches('[data-fav]')) { event.preventDefault(); alternarFavorito(el.dataset.fav); }
+  if (el.matches('[data-share]') && currentProduct) compartilhar(currentProduct);
+  if (el.matches('[data-ask-card]')) { const p = productById(el.dataset.askCard), v = acharVariante(p, el.dataset.variantId) || p?.variants[0]; if (p) { evento('consultar_card', {item_id: p.id}); openWhatsapp(mensagemProduto({p, v, qtd: 1, modo}), 'Perguntar sobre ' + p.name); } }
   if (el.matches('[data-ask-product]')) { const v = currentProduct.variants[selectedVariant]; openWhatsapp(mensagemProduto({p: currentProduct, v, qtd: productQuantity, modo}).replace('Pode me passar o preço', blackGeral() ? 'Vi que está na ' + blackGeral().nome + '. Pode me passar o preço' : 'Pode me passar o preço'), 'Perguntar sobre ' + currentProduct.name); }
   if (el.matches('[data-wa-text]')) openWhatsapp(el.dataset.waText, 'Falar com a loja');
   if (el.matches('[data-view-3d]')) open3d();
@@ -550,4 +642,11 @@ for (const d of [cartDialog, $('#image-dialog'), waDialog]) {
   d.addEventListener('click', e => { if (e.target !== d) return; const b = d.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close(); });
 }
 if (teste) $('.skip').insertAdjacentHTML('afterend', testBar());
+$('[data-header-search]').innerHTML = searchForm();
+{
+  const bar = $('[data-category-bar]'), temNovas = catalogo.some(p => p.novidade && naVitrine(p));
+  bar.innerHTML = (temNovas ? '<a data-cat="novidades" href="#/catalogo?novidades=1" class="cat-destaque">Novidades</a>' : '') + categoriasVisiveis.map(c => '<a data-cat="' + c.id + '" href="#/catalogo?categoria=' + c.id + '">' + c.name + '</a>').join('') +
+    '<a data-nav="promos" href="#/promocoes">Ofertas</a><a data-campaign-link href="#/black-friday" hidden>Black Friday </a><a data-nav="store" href="#/loja">Contato</a>';
+}
+atualizarFav();
 window.addEventListener('hashchange', () => route()); $('#year').textContent = new Date().getFullYear(); updateCartCount(); route();
