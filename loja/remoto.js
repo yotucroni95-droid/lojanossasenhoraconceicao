@@ -1,7 +1,7 @@
 // Catálogo editável pelo painel da loja (#/painel). Os dados ficam no banco (Supabase).
 // Se o banco não estiver configurado ou não responder, o site usa o catálogo fixo dos arquivos.
-import {products} from '../catalogo.js?v=18';
-import {campanhas, banco, loja} from '../config.js?v=18';
+import {products} from '../catalogo.js?v=19';
+import {campanhas, banco, loja} from '../config.js?v=19';
 
 const CACHE = 'conceicao-catalogo-remoto';
 export const bancoAtivo = () => Boolean(banco?.url && banco?.chave && banco?.site);

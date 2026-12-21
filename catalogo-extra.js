@@ -1594,6 +1594,715 @@ export const produtosNovos = [
     "nota": "A legenda diz \"4 portas 2 gavetas\", mas a foto mostra 4 gavetas e 1 porta. Cadastrado pela foto; confirmar com a loja. Fabricante e medidas não encontrados."
    }
   ]
+ },
+ {
+  "id": "roupeiro-toled",
+  "ref": "NSC-325",
+  "fabricante": null,
+  "name": "Roupeiro Toled",
+  "category": "quarto",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Guarda-roupa Toled com portas e 2 gavetas, em duas larguras: 4 portas (90 cm) e 6 portas (1,35 m). Interior com cabideiro, prateleiras e gavetas, nas cores Off White com amadeirado ou todo amadeirado.",
+  "details": [
+   "Versão 4 portas e 2 gavetas: 90 cm de largura × 1,75 m de altura × 38 cm de profundidade",
+   "Versão 6 portas e 2 gavetas: 1,35 m de largura × 1,75 m de altura × 38 cm de profundidade",
+   "Cabideiro, prateleiras internas e 2 gavetas",
+   "Pés em madeira",
+   "Medidas conforme a ficha técnica enviada pela loja"
+  ],
+  "images": [
+   {
+    "src": "assets/catalogo/roupeiro-toled-4p-ficha.jpg",
+    "tipo": "catalogo",
+    "alt": "Medidas internas do Roupeiro Toled 4 portas"
+   },
+   {
+    "src": "assets/catalogo/roupeiro-toled-6p-ficha.jpg",
+    "tipo": "catalogo",
+    "alt": "Medidas internas do Roupeiro Toled 6 portas"
+   }
+  ],
+  "variants": [
+   {
+    "id": "4p-off-white",
+    "name": "4 portas · Off White",
+    "color": "#ece6da",
+    "image": "assets/catalogo/roupeiro-toled-4p-offwhite.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 90,
+     "altura": 175,
+     "profundidade": 38
+    },
+    "atributos": {
+     "portas": "4 portas",
+     "acabamento": "Off White"
+    }
+   },
+   {
+    "id": "4p-natural",
+    "name": "4 portas · Amadeirado",
+    "color": "#c08a4e",
+    "image": "assets/catalogo/roupeiro-toled-4p-natural.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 90,
+     "altura": 175,
+     "profundidade": 38
+    },
+    "atributos": {
+     "portas": "4 portas",
+     "acabamento": "Amadeirado"
+    }
+   },
+   {
+    "id": "6p-natural",
+    "name": "6 portas · Amadeirado",
+    "color": "#c08a4e",
+    "image": "assets/catalogo/roupeiro-toled-6p-natural.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 135,
+     "altura": 175,
+     "profundidade": 38
+    },
+    "atributos": {
+     "portas": "6 portas",
+     "acabamento": "Amadeirado"
+    }
+   },
+   {
+    "id": "6p-off-white",
+    "name": "6 portas · Off White",
+    "color": "#ece6da",
+    "image": "assets/catalogo/roupeiro-toled-6p-offwhite.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": {
+     "largura": 135,
+     "altura": 175,
+     "profundidade": 38
+    },
+    "atributos": {
+     "portas": "6 portas",
+     "acabamento": "Off White"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Fabricante não identificado; nas lojas on-line o nome aparece como \"Toledo\", de vários fabricantes. Confirmar com a loja."
+   }
+  ]
+ },
+ {
+  "id": "multiuso-dallas",
+  "ref": "NSC-326",
+  "fabricante": null,
+  "name": "Armário multiuso Dallas 2 portas",
+  "category": "complementos",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Armário multiuso Dallas com 2 portas e prateleiras internas: guarda mantimentos, produtos de limpeza, roupas de cama ou material de escritório. Disponível em Off White com amadeirado e todo amadeirado.",
+  "details": [
+   "2 portas com puxadores em alça",
+   "Prateleiras internas",
+   "Serve para cozinha, lavanderia, quarto ou escritório",
+   "Medidas: consulte a loja"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "off-white",
+    "name": "Off White / Amadeirado",
+    "color": "#ece6da",
+    "image": "assets/catalogo/multiuso-dallas-offwhite.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Off White"
+    }
+   },
+   {
+    "id": "amadeirado",
+    "name": "Amadeirado",
+    "color": "#c08a4e",
+    "image": "assets/catalogo/multiuso-dallas-natural.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Amadeirado"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Há um multiuso Dallas da San Marino (179 × 50 × 30 cm) nas lojas on-line, mas as fotos são diferentes; medidas e fabricante não confirmados."
+   }
+  ]
+ },
+ {
+  "id": "painel-movie",
+  "ref": "NSC-327",
+  "fabricante": null,
+  "name": "Painel para TV Movie",
+  "category": "sala",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Painel para TV Movie em acabamento branco brilhante, com passagem para os fios da TV. Compõe o combo Movie com rack.",
+  "details": [
+   "Acabamento branco",
+   "Furo para passagem de fios",
+   "Faz parte do combo Movie (painel + rack)",
+   "Medidas: consulte a loja"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "branco",
+    "name": "Branco",
+    "color": "#f4f4f2",
+    "image": "assets/catalogo/painel-movie.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Branco"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Fabricante e medidas não encontrados; a loja enviou só a foto do painel."
+   }
+  ]
+ },
+ {
+  "id": "combo-river-jequitiba",
+  "ref": "NSC-328",
+  "fabricante": "Lukaliam",
+  "name": "Combo Painel e Rack River Jequitibá",
+  "category": "sala",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Combo River com painel ripado e rack com portas e nicho, no acabamento Jequitibá. Conjunto completo para a parede da TV, com prateleira superior.",
+  "details": [
+   "Painel ripado com prateleira superior e passagem de fios",
+   "Rack com 2 portas, nicho central e pés palito",
+   "Acabamento Jequitibá",
+   "Linha River da Lukaliam: painel de 1,80 m para TV até 70\" (referência do fabricante)"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "jequitiba",
+    "name": "Jequitibá",
+    "color": "#a8703f",
+    "image": "assets/catalogo/combo-river-jequitiba.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Jequitibá"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "fabricante e tamanho de TV",
+    "url": "https://www.extra.com.br/painel-river-18-com-led-rack-bancada-atlas-18-lukaliam-moveis/p/1572378298"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Foto tirada na loja; confirmar a largura exata do combo exposto."
+   }
+  ]
+ },
+ {
+  "id": "estofado-monalisa",
+  "ref": "NSC-329",
+  "fabricante": null,
+  "name": "Conjunto de estofados Monalisa 2 e 3 lugares",
+  "category": "estofados",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Conjunto Monalisa com sofás de 2 e 3 lugares, encosto capitonê e braços largos. Disponível nas cores marrom, bege, cinza e vinho.",
+  "details": [
+   "Sofás de 2 e 3 lugares",
+   "Encosto com costura capitonê",
+   "Cores: marrom, bege, cinza e vinho",
+   "Medidas: consulte a loja"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "marrom",
+    "name": "Marrom",
+    "color": "#6b4a32",
+    "image": "assets/catalogo/monalisa-marrom.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Marrom"
+    }
+   },
+   {
+    "id": "bege",
+    "name": "Bege",
+    "color": "#d8c6a8",
+    "image": "assets/catalogo/monalisa-bege.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Bege"
+    }
+   },
+   {
+    "id": "cinza",
+    "name": "Cinza",
+    "color": "#8f8f93",
+    "image": "assets/catalogo/monalisa-cinza.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Cinza"
+    }
+   },
+   {
+    "id": "vinho",
+    "name": "Vinho",
+    "color": "#6e1a2a",
+    "image": "assets/catalogo/monalisa-vinho.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Vinho"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Fabricante e medidas não encontrados. A foto da cor cinza foi tirada na loja."
+   }
+  ]
+ },
+ {
+  "id": "estofado-ravi",
+  "ref": "NSC-330",
+  "fabricante": "Castellar Móbile",
+  "name": "Conjunto de estofados Ravi 2 e 3 lugares",
+  "category": "estofados",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Conjunto Ravi com sofás de 2 e 3 lugares, braços arredondados e assento confortável. Disponível em marrom, bege, cinza e vinho.",
+  "details": [
+   "Sofás de 2 e 3 lugares",
+   "Braços arredondados",
+   "Cores: marrom, bege, cinza e vinho",
+   "Linha Ravi da Castellar Móbile",
+   "Medidas: consulte a loja"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "marrom",
+    "name": "Marrom",
+    "color": "#6b4a32",
+    "image": "assets/catalogo/ravi-marrom.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Marrom"
+    }
+   },
+   {
+    "id": "bege",
+    "name": "Bege",
+    "color": "#d8c6a8",
+    "image": "assets/catalogo/ravi-bege.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Bege"
+    }
+   },
+   {
+    "id": "cinza",
+    "name": "Cinza",
+    "color": "#8f8f93",
+    "image": "assets/catalogo/ravi-cinza.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Cinza"
+    }
+   },
+   {
+    "id": "vinho",
+    "name": "Vinho",
+    "color": "#6e1a2a",
+    "image": "assets/catalogo/ravi-vinho.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Vinho"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "fabricante",
+    "url": "https://www.casasbahia.com.br/sofa-fixo-ravi-3-lugares-luxo-230m-castellar-mobile-linho-azul/p/1576762505"
+   }
+  ]
+ },
+ {
+  "id": "bicicleta-colli-gps-20",
+  "ref": "NSC-331",
+  "fabricante": "Colli Bikes",
+  "name": "Bicicleta Colli GPS aro 20",
+  "category": "complementos",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Bicicleta infantil Colli GPS aro 20 com 21 marchas, freio V-Brake e suspensão dupla. Indicada para crianças de 6 a 9 anos.",
+  "details": [
+   "Aro 20 com pneus 20 × 1,75",
+   "21 marchas",
+   "Freio V-Brake",
+   "Suspensão dianteira e traseira",
+   "Quadro de aço carbono",
+   "Para ciclistas de 1,09 m a 1,42 m",
+   "Cor: preto com laranja"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "preto-laranja",
+    "name": "Preto / Laranja",
+    "color": "#1d1d1d",
+    "image": "assets/catalogo/bicicleta-colli-gps-20.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Preto / Laranja"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "ficha técnica",
+    "url": "https://www.extra.com.br/bicicleta-aro-20-colli-gps-v-brake-suspensao-full-preto-fosco-laranja-neon-15/p/1582450310"
+   }
+  ]
+ },
+ {
+  "id": "tv-aiwa-32-android",
+  "ref": "NSC-332",
+  "fabricante": "Aiwa",
+  "name": "Smart TV Aiwa 32\" Android TV",
+  "category": "eletros",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Smart TV Aiwa de 32 polegadas com Android TV, tela HD IPS, HDR10 e Dolby Audio. Tem comando de voz, Wi-Fi e acesso aos principais aplicativos de streaming.",
+  "details": [
+   "Tela de 32\" HD (1366 × 768), painel IPS",
+   "Sistema Android TV com comando de voz",
+   "HDR10 e Dolby Audio",
+   "Wi-Fi, 2 HDMI, USB e entrada de rede",
+   "Modelo AWS-TV-32-BL-02-A"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "preto",
+    "name": "Preto",
+    "color": "#1d1d1d",
+    "image": "assets/catalogo/tv-aiwa-32-android.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Preto"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "ficha técnica",
+    "url": "https://www.casasbahia.com.br/smart-tv-aiwa-32-quot-android-hd-comando-de-voz-dolby-hdr10/p/1582344017"
+   }
+  ]
+ },
+ {
+  "id": "tv-semp-43-roku",
+  "ref": "NSC-333",
+  "fabricante": "Semp",
+  "name": "Smart TV Semp 43\" Roku Full HD",
+  "category": "eletros",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Smart TV Semp de 43 polegadas Full HD com sistema Roku TV: interface simples, Wi-Fi dual band e compatível com Google Assistente e Alexa.",
+  "details": [
+   "Tela de 43\" Full HD",
+   "Sistema Roku TV",
+   "Wi-Fi dual band",
+   "3 HDMI e 1 USB",
+   "Compatível com Google Assistente e Alexa",
+   "Modelo 43R6500"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "preto",
+    "name": "Preto",
+    "color": "#1d1d1d",
+    "image": "assets/catalogo/tv-semp-43-roku.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Preto"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "ficha técnica",
+    "url": "https://www.gazin.com.br/produto/6438/smart-tv-semp-led-43-full-hd-wi-fi-hdmi-usb-roku-43r6500"
+   }
+  ]
+ },
+ {
+  "id": "ferro-black-decker-seco",
+  "ref": "NSC-334",
+  "fabricante": "Black+Decker",
+  "name": "Ferro de passar a seco Black+Decker",
+  "category": "eletros",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Ferro a seco clássico Black+Decker com base de alumínio polido e controle de temperatura em 7 níveis. Simples, resistente e fácil de usar.",
+  "details": [
+   "Ferro a seco (sem vapor)",
+   "Base de alumínio polido",
+   "Controle de temperatura com 7 níveis",
+   "1100 W na versão 127 V",
+   "Modelo VFA1110"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "preto-cromado",
+    "name": "Preto / Cromado",
+    "color": "#1d1d1d",
+    "image": "assets/catalogo/ferro-black-decker.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Preto / Cromado"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "ficha técnica",
+    "url": "https://www.gazin.com.br/produto/ferro-de-passar-a-seco-black-decker-aluminio-polido-vfa1110/35/sem-cor/110-volts"
+   }
+  ]
+ },
+ {
+  "id": "bicama-estofada",
+  "ref": "NSC-335",
+  "fabricante": null,
+  "name": "Bicama estofada com almofadas",
+  "category": "quarto",
+  "vitrine": true,
+  "novidade": true,
+  "tag": "Novidade",
+  "description": "Bicama estofada em suede marrom, com almofadas e rolos laterais: de dia é sofá, à noite vira cama. Ótima para quarto de visitas ou sala pequena.",
+  "details": [
+   "Estofada em suede",
+   "Acompanha almofadas e rolos laterais",
+   "Cor: marrom",
+   "Medidas: consulte a loja"
+  ],
+  "images": [],
+  "variants": [
+   {
+    "id": "marrom",
+    "name": "Marrom",
+    "color": "#4e3b2e",
+    "image": "assets/catalogo/bicama-estofada.jpg",
+    "imageTipo": "catalogo",
+    "sku": null,
+    "preco": null,
+    "parcelado": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Marrom"
+    }
+   }
+  ],
+  "fontes": [
+   {
+    "campo": "fotos, nome e cores",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Foto tirada na loja (etiqueta de preço desfocada); fabricante e medidas não informados."
+   }
+  ]
  }
 ];
 
@@ -2129,5 +2838,740 @@ export const produtosAtualizados = [
   ],
   "novidade": true,
   "tag": "Novidade"
+ },
+ {
+  "id": "tabua-passar",
+  "ref": "NSC-279",
+  "name": "Tábua de passar Aço Coelho",
+  "fontes": [
+   {
+    "url": "https://www.pontofrio.com.br/tabua-de-passar-roupa-mariana-branco-ajl-moveis/p/9124356",
+    "campo": "imagem ilustrativa Branca",
+    "codigo": "000717"
+   },
+   {
+    "url": "https://www.pontofrio.com.br/tabua-de-passar-roupas-havai-cinamomo-off-white-rv-moveis/p/1582289189",
+    "campo": "imagem ilustrativa Preta",
+    "codigo": "000716"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Estrutura de aço dobrável",
+   "Pés em X com ponteiras",
+   "Cores: branca e preta"
+  ],
+  "vitrine": true,
+  "category": "complementos",
+  "variants": [
+   {
+    "id": "branca",
+    "sku": "000717",
+    "name": "Branca",
+    "color": "#f4f4f2",
+    "image": "assets/catalogo/tabua-aco-coelho-branca.jpg",
+    "preco": null,
+    "estoque": 3,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Branco"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "TABUA DE PASSAR BRANCA"
+   },
+   {
+    "id": "preta",
+    "sku": "000716",
+    "name": "Preta",
+    "color": "#1d1d1d",
+    "image": "assets/catalogo/tabua-aco-coelho-preta.jpg",
+    "preco": null,
+    "estoque": 2,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Preto"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "TABUA DE PASSAR PRETA"
+   }
+  ],
+  "fabricante": "Aço Coelho",
+  "description": "Tábua de passar roupa dobrável da Aço Coelho, com estrutura de aço e pés em X. Fecha para guardar atrás da porta ou na área de serviço."
+ },
+ {
+  "id": "painel-link",
+  "ref": "NSC-257",
+  "name": "Painel Link",
+  "fontes": [
+   {
+    "url": "https://www.mobly.com.br/painel-suspenso-link-1-6-ripado-castanho-para-tv-ate-60-hb-moveis-1693848.html",
+    "campo": "foto Link",
+    "codigo": "000296"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Painel para TV"
+  ],
+  "vitrine": true,
+  "category": "sala",
+  "variants": [
+   {
+    "id": "padrao",
+    "sku": "000296",
+    "name": "Link",
+    "color": "#a8754a",
+    "image": "assets/catalogo/painel-link-loja.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {},
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "PAINEL LINK"
+   }
+  ],
+  "fabricante": null,
+  "description": "Painel para TV Link, com prateleira para aparelhos e decoração."
+ },
+ {
+  "id": "painel-sevilha",
+  "ref": "NSC-136",
+  "name": "Painel Sevilha para TV",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "49",
+    "arquivo": "dados-loja/catalogos/tuboarte-2026-09.pdf"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Rack suspenso com portas em palhinha",
+   "Acabamento Freijó / Off White",
+   "Catálogo: TVs de até 65\""
+  ],
+  "vitrine": true,
+  "category": "sala",
+  "variants": [
+   {
+    "id": "freijo-off-white",
+    "sku": "000770",
+    "name": "Freijó / Off White",
+    "color": "#c08a52",
+    "image": "assets/catalogo/painel-sevilha-loja.jpg",
+    "preco": null,
+    "estoque": 4,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Freijó / Off White"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "PAINEL SEVILHA PTV ATE 70\""
+   }
+  ],
+  "conflitos": [
+   {
+    "nota": "Sistema diz TV até 70\"; catálogo Tuboarte diz até 65\".",
+    "campo": "tamanho da TV"
+   }
+  ],
+  "fabricante": "Tuboarte",
+  "description": "Painel amplo em Freijó com rack suspenso de portas em palhinha. Organiza a sala e valoriza TVs grandes."
+ },
+ {
+  "id": "penteadeira-camarim-glow",
+  "ref": "NSC-223",
+  "name": "Penteadeira camarim Glow",
+  "fontes": [
+   {
+    "url": "https://www.pontofrio.com.br/penteadeira-camarim-escrivaninha-de-canto-glow-branco/p/1582022158",
+    "campo": "foto Branco",
+    "codigo": "000756"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Estilo camarim com espelho e pontos de luz",
+   "Prateleiras laterais",
+   "Cor: branco com detalhes amadeirados"
+  ],
+  "vitrine": true,
+  "category": "quarto",
+  "variants": [
+   {
+    "id": "branco",
+    "sku": "000756",
+    "name": "Branco",
+    "color": "#f4f4f2",
+    "image": "assets/catalogo/penteadeira-glow-loja.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Branco"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "PENTEADEIRA CAMARIM GLOW BRANCO"
+   }
+  ],
+  "fabricante": null,
+  "description": "Penteadeira estilo camarim da linha Glow, com espelho iluminado, tampo amplo e prateleiras laterais. Um cantinho completo para maquiagem e cuidados pessoais."
+ },
+ {
+  "id": "poltrona-dubai",
+  "ref": "NSC-127",
+  "tag": "Reclinável",
+  "name": "Poltrona do papai Dubai",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "31",
+    "arquivo": "dados-loja/catalogos/jw-2026-06.pdf"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [
+   {
+    "src": "assets/catalogo/dubai-grafite-2.jpg",
+    "tipo": "catalogo",
+    "alt": "Poltrona Dubai em veludo grafite reclinada"
+   }
+  ],
+  "details": [
+   "Reclinável",
+   "Opções em corano ou veludo",
+   "Fotos do catálogo nas cores ocre e preta"
+  ],
+  "vitrine": true,
+  "category": "estofados",
+  "variants": [
+   {
+    "id": "corano-preto",
+    "sku": "000423",
+    "name": "Corano preto",
+    "color": "#232120",
+    "image": "assets/catalogo/jw-dubai-preto.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Corano preto"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "POLTRONA DO PAPAI DUBAI - CORANO PRETO"
+   },
+   {
+    "id": "corano-ocre",
+    "sku": "000424",
+    "name": "Corano ocre",
+    "color": "#9a6a3c",
+    "image": "assets/catalogo/jw-dubai-ocre.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Corano ocre"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "POLTRONA DO PAPAI DUBAI - CORANO OCRE"
+   },
+   {
+    "id": "veludo-chocolate",
+    "sku": "000721",
+    "name": "Veludo chocolate",
+    "color": "#5a3b2b",
+    "image": "assets/catalogo/jw-dubai-ocre.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Veludo chocolate"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "POLTRONA DO PAPAI DUBAI - VELUDO CHOCOLATE V07"
+   },
+   {
+    "id": "veludo-grafite",
+    "sku": "000722",
+    "name": "Veludo grafite",
+    "color": "#4a4a4c",
+    "image": "assets/catalogo/dubai-grafite-1.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Veludo grafite"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "POLTRONA DO PAPAI DUBAI - VELUDO GRAFITE V02"
+   }
+  ],
+  "fabricante": "JW Estofados",
+  "description": "Poltrona reclinável de encosto alto e braços acolchoados, feita para relaxar. Disponível em corano e em veludo, em tons que combinam com qualquer sala."
+ },
+ {
+  "id": "conjunto-sofas-napoles",
+  "ref": "NSC-139",
+  "name": "Conjunto de sofás Nápoles 2 e 3 lugares",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "17",
+    "arquivo": "dados-loja/catalogos/jw-2026-06.pdf"
+   },
+   {
+    "url": null,
+    "campo": "imagem ilustrativa Veludo terracota",
+    "codigo": "000723"
+   },
+   {
+    "url": null,
+    "campo": "imagem ilustrativa Veludo vermelho",
+    "codigo": "000724"
+   },
+   {
+    "url": null,
+    "campo": "imagem ilustrativa Veludo castor",
+    "codigo": "000533"
+   },
+   {
+    "url": null,
+    "campo": "imagem ilustrativa Bouclê marrom",
+    "codigo": "000535"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [
+   {
+    "src": "assets/catalogo/napoles-vermelho-2.jpg",
+    "tipo": "catalogo",
+    "alt": "Estofado Nápoles em veludo vermelho, detalhe das almofadas"
+   }
+  ],
+  "details": [
+   "Sofás de 2 e 3 lugares",
+   "Veludo ou bouclê",
+   "Na foto: Nápoles em cinza"
+  ],
+  "vitrine": true,
+  "category": "estofados",
+  "variants": [
+   {
+    "id": "veludo-terracota",
+    "sku": "000723",
+    "name": "Veludo terracota",
+    "color": "#b5563a",
+    "image": "assets/catalogo/jw-napoles.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Veludo terracota"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "CJ NAPOLES 2/3L - VELUDO TERRACOTA T08"
+   },
+   {
+    "id": "veludo-vermelho",
+    "sku": "000724",
+    "name": "Veludo vermelho",
+    "color": "#9c2a2a",
+    "image": "assets/catalogo/napoles-vermelho-1.jpg",
+    "preco": null,
+    "estoque": 2,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Veludo vermelho"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "CJ NAPOLES 2/3L - VELUDO VERMELHO (T14)"
+   },
+   {
+    "id": "veludo-castor",
+    "sku": "000533",
+    "name": "Veludo castor",
+    "color": "#8a7560",
+    "image": "assets/catalogo/jw-napoles.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Veludo castor"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "ESTOFADO NÁPOLES VELUDO CASTOR"
+   },
+   {
+    "id": "boucle-marrom",
+    "sku": "000535",
+    "name": "Bouclê marrom",
+    "color": "#6b4a33",
+    "image": "assets/catalogo/jw-napoles.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "acabamento": "Bouclê marrom"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "ESTOFADO NÁPOLES BOUCLE MARROM"
+   }
+  ],
+  "conflitos": [
+   {
+    "nota": "Catálogo JW mostra Nápoles em cinza.",
+    "campo": "cor"
+   }
+  ],
+  "fabricante": "JW Estofados",
+  "description": "Conjunto de sofás Nápoles de 2 e 3 lugares, com assento macio e braços acolchoados. Disponível em veludo e em bouclê."
+ },
+ {
+  "id": "estofado-vital-2x3",
+  "ref": "NSC-243",
+  "name": "Conjunto de estofados Vital 2 e 3 lugares",
+  "fontes": [
+   {
+    "url": "https://www.pontofrio.com.br/conjunto-de-sofa-2-e-3-lugares-bertioga-veludo-cinza-luizzi/p/1569542536",
+    "campo": "imagem ilustrativa Tecido de luxo",
+    "codigo": "000267"
+   },
+   {
+    "url": "https://www.pontofrio.com.br/conjunto-sofa-3-e-2-lugares-suede-istambul-flash/p/1566577719",
+    "campo": "imagem ilustrativa Veludo marrom",
+    "codigo": "000574"
+   },
+   {
+    "url": "https://www.pontofrio.com.br/conjunto-sofa-orquidea-2-e-3-lugares-em-veludo-cabecasa-madeiramadeira-terracota/p/1560072767",
+    "campo": "imagem ilustrativa Veludo telha",
+    "codigo": "000222"
+   },
+   {
+    "url": "https://www.pontofrio.com.br/conjunto-sofas-2-e-3-lugares-estofados-m-175-veludo-martins-bege/p/1566198365",
+    "campo": "imagem ilustrativa Veludo bege",
+    "codigo": "000575"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [
+   {
+    "src": "assets/catalogo/vital-marrom-loja.jpg",
+    "tipo": "catalogo",
+    "alt": "Estofado Vital marrom exposto na loja"
+   }
+  ],
+  "details": [
+   "Sofás de 2 e 3 lugares"
+  ],
+  "vitrine": true,
+  "category": "estofados",
+  "variants": [
+   {
+    "id": "tecido-luxo",
+    "sku": "000267",
+    "name": "Tecido de luxo",
+    "color": "#8a8d90",
+    "image": "assets/catalogo/web-000267.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Tecido de luxo"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "ESTOFADO VITAL 2X 3 LUGARES TEC. DE LUXO"
+   },
+   {
+    "id": "veludo-marrom",
+    "sku": "000574",
+    "name": "Veludo marrom",
+    "color": "#6b4a33",
+    "image": "assets/catalogo/vital-marrom.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Veludo marrom"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "ESTOFADO VITAL 2 X 3 LUGARES EM TECIDO VELUDO .COR"
+   },
+   {
+    "id": "veludo-telha",
+    "sku": "000222",
+    "name": "Veludo telha",
+    "color": "#b4532f",
+    "image": "assets/catalogo/web-000222.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Veludo telha"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "ESTOFADO VITAL 2 X 3 LUGARES TEC. VELUDO . COR TELHA"
+   },
+   {
+    "id": "veludo-bege",
+    "sku": "000575",
+    "name": "Veludo bege",
+    "color": "#d8c8a8",
+    "image": "assets/catalogo/vital-bege.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Veludo bege"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "ESTOFADO VITAL 2X3 LUGARES EM TECIDO VELUDO / COR"
+   },
+   {
+    "id": "veludo-cinza",
+    "sku": null,
+    "name": "Veludo cinza",
+    "color": "#9a9a98",
+    "image": "assets/catalogo/vital-cinza.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Veludo cinza"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   },
+   {
+    "id": "veludo-vinho",
+    "sku": null,
+    "name": "Veludo vinho",
+    "color": "#6e1a2a",
+    "image": "assets/catalogo/vital-vinho.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "lugares": "2 + 3",
+     "acabamento": "Veludo vinho"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   }
+  ],
+  "fabricante": null,
+  "description": "Conjunto Vital com sofás de 2 e 3 lugares, em tecido de luxo ou veludo nas cores marrom, bege, cinza, vinho e telha. Assentos acolhedores para a sala da família."
+ },
+ {
+  "id": "colchao-montevideu",
+  "ref": "NSC-113",
+  "name": "Colchão Montevidéu",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "18",
+    "arquivo": "dados-loja/catalogos/caza-nobre-2026-06.pdf"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   }
+  ],
+  "images": [
+   {
+    "src": "assets/catalogo/colchao-montevideu-azul.jpg",
+    "tipo": "catalogo",
+    "alt": "Colchão Montevidéu ortopédico com faixa azul, 138 × 188 × 30 cm"
+   }
+  ],
+  "details": [
+   "30 cm de altura",
+   "Acabamento cinza",
+   "Tamanho Casal 138 × 188"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "casal-cinza",
+    "sku": "000515",
+    "name": "Casal 138 × 188 × 30 · Cinza",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/cn-montevideu.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": {
+     "altura": 30,
+     "largura": 138,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Casal",
+     "acabamento": "Cinza"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHÃO MONTEVIDEU 30 CM X 1.88M X 1.38M CINZA"
+   },
+   {
+    "id": "solteirao",
+    "sku": "000653",
+    "name": "Solteirão 88 × 188 × 30",
+    "color": "#8a8d90",
+    "image": "assets/catalogo/cn-montevideu.jpg",
+    "preco": null,
+    "estoque": 4,
+    "medidas": {
+     "altura": 30,
+     "largura": 88,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Solteirão"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHÃO MONTEVIDÉU 30CM 1.88X88 SOLTEIRÃO"
+   }
+  ],
+  "fabricante": "Caza Nobre",
+  "description": "Colchão casal de 30 cm em acabamento cinza, com tampo acolchoado e laterais reforçadas. Conforto macio na superfície com boa sustentação."
+ },
+ {
+  "id": "painel-eros",
+  "ref": "NSC-255",
+  "name": "Painel para TV Eros",
+  "fontes": [
+   {
+    "url": "https://www.madeiramadeira.com.br/-595779.html",
+    "campo": "foto Nogal Trend",
+    "codigo": "000643"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   },
+   {
+    "campo": "foto conferida",
+    "arquivo": "grupo Produtos no WhatsApp (dez/2026)"
+   },
+   {
+    "campo": "fabricante e medidas",
+    "url": "https://www.pontofrio.com.br/painel-para-tv-ate-49-polegadas-2-nichos-eros-notavel-moveis-nogal-trend/p/1543075847"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Acabamento Nogal Trend",
+   "2 nichos para receptor e videogame",
+   "Para TV de até 49 polegadas",
+   "Medidas: 120 cm de largura × 89 cm de altura (referência do fabricante)"
+  ],
+  "vitrine": true,
+  "category": "sala",
+  "variants": [
+   {
+    "id": "nogal-trend",
+    "sku": "000643",
+    "name": "Nogal Trend",
+    "color": "#6d4c35",
+    "image": "assets/catalogo/painel-nogal.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": {
+     "largura": 120,
+     "altura": 89,
+     "profundidade": 28
+    },
+    "atributos": {
+     "acabamento": "Nogal Trend"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "PAINEL EROS NOGAL TREND/ NOGAL"
+   }
+  ],
+  "fabricante": "Notável Móveis",
+  "description": "Painel para TV Eros no acabamento Nogal Trend, com 2 nichos na base para aparelhos. Organiza os fios e valoriza a parede da TV."
  }
 ];

@@ -1,10 +1,10 @@
-import {modo, loja, entrega, pagamento, campanhas, metricas} from './config.js?v=18';
-import {products as produtosBase} from './catalogo.js?v=18';
-import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=18';
+import {modo, loja, entrega, pagamento, campanhas, metricas} from './config.js?v=19';
+import {products as produtosBase} from './catalogo.js?v=19';
+import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=19';
 import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, cm, pendencias, galeria, cotar, faseCampanha,
-  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=18';
-import {animarPagina} from './movimento.js?v=18';
-import {carregarCatalogoRemoto} from './loja/remoto.js?v=18';
+  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=19';
+import {animarPagina} from './movimento.js?v=19';
+import {carregarCatalogoRemoto} from './loja/remoto.js?v=19';
 carregarCatalogoRemoto(atualizarDoBanco);
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -413,7 +413,7 @@ const api = {
   },
   async local() {
     if (this.nucleoLocal) return this.nucleoLocal;
-    const {criarNucleo} = await import('./loja/pedidos.js?v=18');
+    const {criarNucleo} = await import('./loja/pedidos.js?v=19');
     this.nucleoLocal = criarNucleo({modo: 'teste', segredo: 'simulacao-no-navegador-0001',
       armazenamento: {async ler() { return ls.get('conceicao-simulacao-pagamentos', null); }, async gravar(s) { ls.set('conceicao-simulacao-pagamentos', s); }},
       provedor: {async criarCobranca(p) { return {url: '#/pagamento-teste/' + p.id, referencia: 'simulado'}; }}});
@@ -501,7 +501,7 @@ async function simulatedProviderPage(id) {
   main.dataset.order = p.id;
 }
 async function simulate(status) {
-  const {assinar} = await import('./loja/pedidos.js?v=18');
+  const {assinar} = await import('./loja/pedidos.js?v=19');
   const n = await api.local(), p = await n.consultar(main.dataset.order);
   const corpo = JSON.stringify({id: 'evt_' + Math.random().toString(36).slice(2), pedido: p.id, status, valor: p.total});
   const sig = await assinar('simulacao-no-navegador-0001', corpo);
@@ -558,7 +558,7 @@ function route(silencioso = false) {
   else if (path.startsWith('/pedido/')) orderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path.startsWith('/pagamento-teste/')) simulatedProviderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path === '/manutencao') maintenancePage();
-  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=18').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
+  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=19').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
   else if (path === '/' || !path) home();
   else notFound();
   document.body.dataset.rota = path.split('/')[1] || 'inicio';
