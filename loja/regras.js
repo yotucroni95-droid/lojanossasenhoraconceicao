@@ -1,8 +1,8 @@
 // Regras compartilhadas entre o site e o servidor de pagamento: preço vigente, campanha,
 // estoque, frete e mensagens. O servidor recalcula tudo com este mesmo código antes de cobrar.
-import {products, categories} from '../catalogo.js?v=19';
-import {campanhas, entrega, loja} from '../config.js?v=19';
-import {variantesTeste, ofertasTeste} from '../dados-teste.js?v=19';
+import {products, categories} from '../catalogo.js?v=21';
+import {campanhas, entrega, loja} from '../config.js?v=21';
+import {variantesTeste, ofertasTeste} from '../dados-teste.js?v=21';
 
 export {categories, campanhas, loja, entrega};
 
@@ -23,7 +23,7 @@ export function montarCatalogo({modo = 'producao', ajustes = {}, agora = new Dat
   const teste = modo === 'teste';
   const ofertas = new Map();
   for (const c of campanhas) {
-    if (!precos || faseCampanha(c, agora) !== 'ativa') continue;
+    if ((!precos && !c.mostrarPrecos) || faseCampanha(c, agora) !== 'ativa') continue;
     for (const o of [...(c.ofertas || []), ...(teste ? ofertasTeste[c.id] || [] : [])]) ofertas.set(o.produto + '/' + o.variante, {...o, campanha: c.id, nomeCampanha: c.nome});
   }
   return products.filter(p => p.status !== 'pendente' && p.status !== 'oculto').map(p => ({
@@ -33,7 +33,7 @@ export function montarCatalogo({modo = 'producao', ajustes = {}, agora = new Dat
       const r = {...v, ...t, atributos: {...(v.atributos || {}), ...(t.atributos || {})}, valoresTeste: Object.keys(t).length > 0};
       const o = ofertas.get(p.id + '/' + v.id);
       if (o) {
-        r.precoDe = o.precoDe ?? r.preco;
+        r.precoDe = o.precoDe ?? (precos ? r.preco : null);
         r.preco = o.preco;
         r.parcelado = o.parcelado || null;
         r.campanha = o.campanha;
@@ -45,7 +45,7 @@ export function montarCatalogo({modo = 'producao', ajustes = {}, agora = new Dat
         if (a.estoque !== undefined) r.estoque = a.estoque;
       }
       if (p.ativo === false) r.estoque = 0;
-      if (!precos) { r.preco = null; r.parcelado = null; r.precoDe = null; }
+      if (!precos && !o) { r.preco = null; r.parcelado = null; r.precoDe = null; }
       return r;
     })
   }));
@@ -125,15 +125,15 @@ export function mensagemProduto({p, v, qtd = 1, modo}) {
     'Código: ' + (v.sku ? v.sku + ' (cód. loja)' : p.ref) + '\n' +
     'Variante: ' + v.name + (v.demo ? ' (cor demonstrativa)' : '') + '\n' +
     'Quantidade: ' + qtd + '\n' +
-    (loja.exibirPrecos === false ? '' : 'Preço: ' + preco + (modo === 'teste' && v.valoresTeste ? ' [PREÇO DE TESTE]' : '') + '\n') +
+    (loja.exibirPrecos === false && v.preco == null ? '' : 'Preço: ' + preco + (modo === 'teste' && v.valoresTeste ? ' [PREÇO DE TESTE]' : '') + '\n') +
     'Link: ' + linkProduto(p, v) + '\n\n' +
-    (loja.exibirPrecos === false ? 'Pode me passar o preço, a disponibilidade e as condições de entrega?' : 'Pode me ajudar com disponibilidade, medidas e entrega?');
+    (loja.exibirPrecos === false && v.preco == null ? 'Pode me passar o preço, a disponibilidade e as condições de entrega?' : 'Pode me ajudar com disponibilidade, medidas e entrega?');
 }
 
 export function mensagemPedido({cotacao, modo, observacao = ''}) {
   let t = 'Olá! Quero fazer este pedido pelo site da ' + loja.nome + ':\n\n';
   cotacao.linhas.forEach((l, i) => {
-    t += (i + 1) + '. ' + l.p.name + ' (cód. ' + (l.v.sku || l.p.ref) + ') · ' + l.v.name + ' · ' + l.qtd + (loja.exibirPrecos === false ? ' un.' : ' × ' +
+    t += (i + 1) + '. ' + l.p.name + ' (cód. ' + (l.v.sku || l.p.ref) + ') · ' + l.v.name + ' · ' + l.qtd + (loja.exibirPrecos === false && l.unit == null ? ' un.' : ' × ' +
       (l.unit == null ? 'preço sob consulta' : reais(l.unit) + ' = ' + reais(l.total))) + '\n   ' + linkProduto(l.p, l.v) + '\n';
   });
   if (loja.exibirPrecos !== false) t += '\nSubtotal: ' + reais(cotacao.subtotal) + (cotacao.semPreco ? ' (+ ' + cotacao.semPreco + ' item(ns) com preço a consultar)' : '') + '\n';
@@ -142,7 +142,7 @@ export function mensagemPedido({cotacao, modo, observacao = ''}) {
   if (loja.exibirPrecos !== false) t += 'Total: ' + (cotacao.total == null ? 'a confirmar' : reais(cotacao.total)) + '\n';
   if (modo === 'teste') t += loja.exibirPrecos === false ? '[PEDIDO DE TESTE]\n' : '[PEDIDO DE TESTE — valores fictícios]\n';
   if (observacao.trim()) t += '\nObservação: ' + observacao.trim() + '\n';
-  return t + (loja.exibirPrecos === false ? '\nPodem me passar os preços, a disponibilidade e as condições?' : '\nPodem confirmar disponibilidade e condições?');
+  return t + (loja.exibirPrecos === false && cotacao.semPreco ? '\nPodem me passar os preços, a disponibilidade e as condições?' : '\nPodem confirmar disponibilidade e condições?');
 }
 
 export const linkWhatsapp = texto => loja.whatsapp + '?text=' + encodeURIComponent(texto);

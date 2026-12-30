@@ -2303,6 +2303,137 @@ export const produtosNovos = [
     "nota": "Foto tirada na loja (etiqueta de preço desfocada); fabricante e medidas não informados."
    }
   ]
+ },
+ {
+  "id": "cama-box-auxiliar-cinza",
+  "ref": "NSC-336",
+  "name": "Cama box solteirão com auxiliar cinza",
+  "fontes": [
+   {
+    "campo": "nome e foto",
+    "arquivo": "oferta enviada pela loja no WhatsApp (30/12/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Cama principal com cama auxiliar embaixo",
+   "Tamanho Solteirão",
+   "Acabamento cinza"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "solteirao",
+    "name": "Solteirão · Cinza",
+    "color": "#8b8d91",
+    "image": "assets/catalogo/box-auxiliar-cinza.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "tipo": "Cama com auxiliar",
+     "tamanho": "Solteirão"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   }
+  ],
+  "fabricante": null,
+  "description": "Duas camas no espaço de uma: a cama auxiliar fica guardada embaixo da principal e sai quando chega visita.",
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Marca, medidas exatas e código não informados pela loja."
+   }
+  ]
+ },
+ {
+  "id": "cama-box-casal-bonssonhos",
+  "ref": "NSC-337",
+  "name": "Cama box casal Bonssonhos",
+  "fontes": [
+   {
+    "campo": "nome e foto",
+    "arquivo": "oferta enviada pela loja no WhatsApp (30/12/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Tamanho casal padrão",
+   "Estampa floral em tons de cinza"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "casal",
+    "name": "Casal padrão",
+    "color": "#8b8d91",
+    "image": "assets/catalogo/box-bonssonhos.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "tipo": "Cama box",
+     "tamanho": "Casal"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   }
+  ],
+  "fabricante": "Bonssonhos",
+  "description": "Cama box casal padrão com estampa floral em tons de cinza. Opção econômica para o quarto do casal ou de hóspedes.",
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Pode ser a mesma peça de \"Cama box simples conjugada\" (cód. 000729). Confirmar código."
+   }
+  ]
+ },
+ {
+  "id": "cama-box-pillow-bonsono",
+  "ref": "NSC-338",
+  "name": "Cama box conjugada com pillow Bonsono",
+  "fontes": [
+   {
+    "campo": "nome e foto",
+    "arquivo": "oferta enviada pela loja no WhatsApp (30/12/2026)"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Colchão e base em uma peça só",
+   "Pillow no tampo",
+   "Tampo claro e laterais em cinza"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "casal",
+    "name": "Casal",
+    "color": "#8b8d91",
+    "image": "assets/catalogo/box-pillow-bonsono.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "tipo": "Cama box conjugada",
+     "tamanho": "Casal"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   }
+  ],
+  "fabricante": "Bonsono",
+  "description": "Cama box casal conjugada, com colchão e base em uma peça só e camada pillow no tampo.",
+  "conflitos": [
+   {
+    "campo": "dados a confirmar",
+    "nota": "Tamanho casal conforme a lista de 01/12/2026; medidas e código não informados."
+   }
+  ]
  }
 ];
 
@@ -3573,5 +3704,354 @@ export const produtosAtualizados = [
   ],
   "fabricante": "Notável Móveis",
   "description": "Painel para TV Eros no acabamento Nogal Trend, com 2 nichos na base para aparelhos. Organiza os fios e valoriza a parede da TV."
+ },
+ {
+  "id": "colchao-lotus",
+  "ref": "NSC-117",
+  "name": "Colchão Lotus D33",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "42",
+    "arquivo": "dados-loja/catalogos/caza-nobre-2026-06.pdf"
+   },
+   {
+    "url": null,
+    "campo": "imagem ilustrativa Casal 138 × 188 × 14 · Chumbo",
+    "codigo": "000737"
+   },
+   {
+    "url": null,
+    "campo": "imagem ilustrativa Solteiro 88 × 188 × 14 · Chumbo",
+    "codigo": "000738"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Espuma densidade D33",
+   "Tampo acolchoado",
+   "Alturas de 17 e 20 cm"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "solteiro-17",
+    "sku": "000495",
+    "name": "Solteirão 88 × 188 × 17",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/cn-lotus-azul.jpg",
+    "preco": null,
+    "estoque": 2,
+    "medidas": {
+     "altura": 17,
+     "largura": 88,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Solteiro",
+     "densidade": "D33"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO LOTUS 17CM X 1,88M X 88CM"
+   },
+   {
+    "id": "casal-17",
+    "sku": "000370",
+    "name": "Casal 138 × 188 × 17",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/cn-lotus-azul.jpg",
+    "preco": null,
+    "estoque": 4,
+    "medidas": {
+     "altura": 17,
+     "largura": 138,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Casal",
+     "densidade": "D33"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO LOTUS 17CM X 1,88M X 1,38M CASAL PADRÃO"
+   },
+   {
+    "id": "casal-20",
+    "sku": "000371",
+    "name": "Casal 138 × 188 × 20",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/cn-lotus.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": {
+     "altura": 20,
+     "largura": 138,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Casal",
+     "densidade": "D33"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO LOTUS 20CM X 1,88M X 1,38M CASAL PADRÃO"
+   },
+   {
+    "id": "casal-14-chumbo",
+    "sku": "000737",
+    "name": "Casal 138 × 188 × 14 · Chumbo",
+    "color": "#4a4a4c",
+    "image": "assets/catalogo/cn-lotus.jpg",
+    "preco": null,
+    "estoque": 10,
+    "medidas": {
+     "altura": 14,
+     "largura": 138,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Casal",
+     "acabamento": "Chumbo"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO LOTUS 14CM X 1,88M X 1,38M CHUMBO"
+   },
+   {
+    "id": "solteiro-14-chumbo",
+    "sku": "000738",
+    "name": "Solteiro 88 × 188 × 14 · Chumbo",
+    "color": "#4a4a4c",
+    "image": "assets/catalogo/cn-lotus.jpg",
+    "preco": null,
+    "estoque": 9,
+    "medidas": {
+     "altura": 14,
+     "largura": 88,
+     "profundidade": 188
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Solteiro",
+     "acabamento": "Chumbo"
+    },
+    "imageTipo": "ilustrativa",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO LOTUS 14CM X 1,88M X 88CM CHUMBO"
+   }
+  ],
+  "fabricante": "Caza Nobre",
+  "description": "Colchão de espuma densidade 33, firme e durável, com tampo acolchoado e laterais em azul-marinho. Disponível em diferentes alturas e tamanhos."
+ },
+ {
+  "id": "colchao-odin",
+  "ref": "NSC-101",
+  "tag": "Linha premium",
+  "name": "Colchão e base Odin",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "3",
+    "arquivo": "dados-loja/catalogos/jconfort-colchoes.pdf"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   }
+  ],
+  "images": [],
+  "details": [
+   "Colchão com 32 cm de altura",
+   "Revestimento em malha",
+   "Disponível em Queen e King; base vendida separadamente"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "conjunto",
+    "name": "Conjunto colchão + base (tamanho a confirmar)",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/jc-odin.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "tipo": "Conjunto (colchão + base)"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   },
+   {
+    "id": "queen",
+    "sku": "000674",
+    "name": "Colchão Queen 158 × 198",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/jc-odin.jpg",
+    "preco": null,
+    "estoque": 0,
+    "medidas": {
+     "altura": 32,
+     "largura": 158,
+     "profundidade": 198
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "Queen"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO ODIN QUEEN SIZE- 1,58 X 1,98 X 0,32 M"
+   },
+   {
+    "id": "king",
+    "sku": "000675",
+    "name": "Colchão King 193 × 203",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/jc-odin.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": {
+     "altura": 32,
+     "largura": 193,
+     "profundidade": 203
+    },
+    "atributos": {
+     "tipo": "Colchão",
+     "tamanho": "King"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO ODIN KING SIZE- 1,93 X 2,03 X 0,32 M"
+   },
+   {
+    "id": "base-queen",
+    "sku": "000676",
+    "name": "Base box Queen (bipartida 2 × 79 × 198)",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/jc-odin.jpg",
+    "preco": null,
+    "estoque": 1,
+    "medidas": {
+     "altura": 30,
+     "largura": 79,
+     "profundidade": 198
+    },
+    "atributos": {
+     "tipo": "Base box",
+     "tamanho": "Queen"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "BASE ODIN QUEEN SIZE - 0,79 X 1,98 X 0,3 M"
+   },
+   {
+    "id": "base-king",
+    "sku": "000677",
+    "name": "Base box King (bipartida 2 × 96 × 203)",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/jc-odin.jpg",
+    "preco": null,
+    "estoque": 2,
+    "medidas": {
+     "altura": 30,
+     "largura": 96,
+     "profundidade": 203
+    },
+    "atributos": {
+     "tipo": "Base box",
+     "tamanho": "King"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "BASE ODIN KING SIZE - 0,96 X 2,03 X 0,3 M"
+   }
+  ],
+  "fabricante": "J.Confort",
+  "description": "Conjunto de linha superior da J.Confort, com colchão de 32 cm de altura e revestimento em malha. A base box acompanha o mesmo acabamento em tecido com pespontos em losango, para um quarto de presença elegante."
+ },
+ {
+  "id": "colchao-realeza-titanio",
+  "ref": "NSC-109",
+  "tag": "Molas ensacadas",
+  "name": "Colchão Realeza molas ensacadas",
+  "fontes": [
+   {
+    "campo": "fotos e medidas do modelo",
+    "pagina": "5",
+    "arquivo": "dados-loja/catalogos/titanio-2026.pdf"
+   },
+   {
+    "campo": "códigos e estoque",
+    "arquivo": "dados-loja/estoque-relatorio-2026-11-23.tsv"
+   }
+  ],
+  "images": [
+   {
+    "alt": "Colchão Realeza molas ensacadas — foto oficial do fabricante",
+    "src": "assets/catalogo/ti-realeza.jpg",
+    "tipo": "catalogo"
+   }
+  ],
+  "details": [
+   "Molas ensacadas individualmente",
+   "Tampo em malha fria e espuma D28",
+   "Colchão com 40 cm de altura"
+  ],
+  "vitrine": true,
+  "category": "colchoes",
+  "variants": [
+   {
+    "id": "conjunto",
+    "name": "Conjunto Queen (colchão + base)",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/ti-realeza-amb.jpg",
+    "preco": null,
+    "estoque": null,
+    "medidas": null,
+    "atributos": {
+     "tipo": "Conjunto (colchão + base)",
+     "tamanho": "Queen",
+     "tecnologia": "Molas ensacadas"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null
+   },
+   {
+    "id": "198x198",
+    "sku": "000701",
+    "name": "Colchão 198 × 198 × 40",
+    "color": "#d9d2c5",
+    "image": "assets/catalogo/ti-realeza-amb.jpg",
+    "preco": null,
+    "estoque": 2,
+    "medidas": null,
+    "atributos": {
+     "tipo": "Colchão",
+     "tecnologia": "Molas ensacadas"
+    },
+    "imageTipo": "catalogo",
+    "parcelado": null,
+    "descricaoLoja": "COLCHAO REALEZA MOLAS ENSACADAS 198X198X40 CM QUEEN"
+   }
+  ],
+  "conflitos": [
+   {
+    "nota": "Sistema da loja descreve \"198x198 Queen\"; Queen padrão é 158 × 198. Confirmar a medida.",
+    "campo": "tamanho"
+   }
+  ],
+  "fabricante": "Titanio",
+  "description": "O topo da linha Titanio: 40 cm de altura, molas ensacadas individualmente e tampo em malha fria de alta gramatura. As molas trabalham de forma independente, reduzindo a transferência de movimento entre quem divide a cama."
  }
 ];

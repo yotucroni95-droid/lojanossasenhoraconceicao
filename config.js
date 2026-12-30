@@ -13,6 +13,7 @@ export const banco = {url: 'https://mjtylmggvcafznwbntig.supabase.co', chave: 's
 export const loja = {
   nome: 'Nossa Senhora da Conceição',
   // Decisão da loja (23/11/2026): o site não mostra preços; o cliente consulta pelo WhatsApp.
+  // Exceção: ofertas de campanha com mostrarPrecos: true.
   exibirPrecos: false,
   // Link preservado por orientação do responsável. Confirmar o número completo antes de vendas reais.
   whatsapp: 'https://wa.me/558781715830',
@@ -53,6 +54,33 @@ export const campanhas = [
     inicio: '2026-11-23T00:00:00-03:00',
     fim: '2026-11-30T23:59:59-03:00',
     ofertas: []
+  },
+  {
+    id: 'fecha-ano-2026',
+    slug: 'fecha-ano',
+    nome: 'Operação Fecha Ano',
+    chamada: 'Colchões e camas box com preço de promoção. Compre pelo WhatsApp.',
+    // mostrarPrecos: os preços destas ofertas aparecem mesmo com exibirPrecos: false (autorizado em 30/12/2026).
+    mostrarPrecos: true,
+    anuncioDesde: '2026-12-30T00:00:00-03:00',
+    inicio: '2026-12-30T00:00:00-03:00',
+    fim: '2027-01-09T23:59:59-03:00',
+    // Valores "de" e "por" enviados pela loja em 30/12/2026. O Ouro D20 veio sem valor "de".
+    ofertas: [
+      {produto: 'colchao-oxford', variante: 'casal', preco: 1099.99, precoDe: 1400},
+      {produto: 'colchao-ouro-d20', variante: 'casal', preco: 399.99},
+      {produto: 'colchao-ouro-d20', variante: 'solteiro', preco: 199.99},
+      {produto: 'colchao-ouro-d20', variante: 'solteiro-284', preco: 199.99},
+      {produto: 'colchao-lotus', variante: 'casal-17', preco: 749.99, precoDe: 1400},
+      {produto: 'colchao-lotus', variante: 'solteiro-17', preco: 469.99, precoDe: 800},
+      {produto: 'cama-delicato-auxiliar', variante: 'solteirao', preco: 1499.99, precoDe: 1800},
+      {produto: 'cama-box-auxiliar-cinza', variante: 'solteirao', preco: 799.99, precoDe: 1600},
+      {produto: 'cama-box-casal-bonssonhos', variante: 'casal', preco: 399.99, precoDe: 600},
+      {produto: 'cama-box-pillow-bonsono', variante: 'casal', preco: 749.99, precoDe: 999.99},
+      {produto: 'colchao-odin', variante: 'conjunto', preco: 2969.99, precoDe: 3600},
+      {produto: 'colchao-realeza-titanio', variante: 'conjunto', preco: 3299.99, precoDe: 3800},
+      {produto: 'colchao-zeus', variante: 'solteirao', preco: 999.99, precoDe: 1200}
+    ]
   }
 ];
 
