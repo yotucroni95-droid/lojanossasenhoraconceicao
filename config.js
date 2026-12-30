@@ -13,6 +13,7 @@ export const banco = {url: 'https://mjtylmggvcafznwbntig.supabase.co', chave: 's
 export const loja = {
   nome: 'Nossa Senhora da Conceição',
   // Decisão da loja (23/11/2026): o site não mostra preços; o cliente consulta pelo WhatsApp.
+  // Exceção: ofertas de campanha com mostrarPrecos: true.
   exibirPrecos: false,
   // Link preservado por orientação do responsável. Confirmar o número completo antes de vendas reais.
   whatsapp: 'https://wa.me/558781715830',
@@ -53,6 +54,34 @@ export const campanhas = [
     inicio: '2026-11-23T00:00:00-03:00',
     fim: '2026-11-30T23:59:59-03:00',
     ofertas: []
+  },
+  {
+    id: 'fecha-ano-2026',
+    slug: 'fecha-ano',
+    nome: 'Operação Fecha Ano',
+    chamada: 'Preços de promoção para fechar o ano. Compre pelo WhatsApp.',
+    // mostrarPrecos: os preços destas ofertas aparecem mesmo com exibirPrecos: false (autorizado em 30/12/2026).
+    mostrarPrecos: true,
+    anuncioDesde: '2026-12-30T00:00:00-03:00',
+    inicio: '2026-12-30T00:00:00-03:00',
+    fim: '2026-12-31T23:59:59-03:00',
+    ofertas: [
+      {produto: 'estofado-monalisa', variante: 'marrom', preco: 2299.99, parcelado: {vezes: 10, valor: 230}},
+      {produto: 'estofado-monalisa', variante: 'bege', preco: 2299.99, parcelado: {vezes: 10, valor: 230}},
+      {produto: 'estofado-monalisa', variante: 'cinza', preco: 2299.99, parcelado: {vezes: 10, valor: 230}},
+      {produto: 'estofado-monalisa', variante: 'vinho', preco: 2299.99, parcelado: {vezes: 10, valor: 230}},
+      {produto: 'estofado-ravi', variante: 'marrom', preco: 1499.99, parcelado: {vezes: 10, valor: 150}},
+      {produto: 'estofado-ravi', variante: 'bege', preco: 1499.99, parcelado: {vezes: 10, valor: 150}},
+      {produto: 'estofado-ravi', variante: 'cinza', preco: 1499.99, parcelado: {vezes: 10, valor: 150}},
+      {produto: 'estofado-ravi', variante: 'vinho', preco: 1499.99, parcelado: {vezes: 10, valor: 150}},
+      {produto: 'estofado-vital-2x3', variante: 'veludo-marrom', preco: 2999.99, parcelado: {vezes: 10, valor: 299.99}},
+      {produto: 'estofado-vital-2x3', variante: 'veludo-bege', preco: 2999.99, parcelado: {vezes: 10, valor: 299.99}},
+      {produto: 'estofado-vital-2x3', variante: 'veludo-cinza', preco: 2999.99, parcelado: {vezes: 10, valor: 299.99}},
+      {produto: 'estofado-vital-2x3', variante: 'veludo-vinho', preco: 2999.99, parcelado: {vezes: 10, valor: 299.99}},
+      {produto: 'painel-eliza-tuboarte', variante: 'freijo', preco: 399.99, parcelado: {vezes: 10, valor: 45}},
+      {produto: 'painel-eliza-tuboarte', variante: 'off-white', preco: 399.99, parcelado: {vezes: 10, valor: 45}},
+      {produto: 'rack-emily-tuboarte', variante: 'freijo-off-white-rippas', preco: 519.99, parcelado: {vezes: 10, valor: 57.99}}
+    ]
   }
 ];
 

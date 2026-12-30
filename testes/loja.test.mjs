@@ -62,7 +62,7 @@ test('carrinho: total, frete por cotação e mensagem', () => {
   assert.ok(d.problemas.some(p => p.tipo === 'frete-cotacao'));
   assert.match(mensagemPedido({cotacao: c, modo: 'teste'}), /cód\. NSC-001/);
   // Produção: nada de preço de teste
-  const prod = montarCatalogo({modo: 'producao'});
+  const prod = montarCatalogo({modo: 'producao', agora: new Date('2027-01-02T12:00:00-03:00')});
   assert.ok(prod.every(p => p.variants.every(v => v.preco == null)));
 });
 
@@ -103,8 +103,8 @@ test('pagamento: idempotência, assinatura, duplicidade e estoque', async () => 
 
 test('catálogo da loja: sem preço publicado, código da loja e estoque do relatório', async () => {
   const {produtosLoja} = await import('../catalogo-loja.js');
-  const cat = montarCatalogo({modo: 'producao'});
-  assert.ok(cat.every(p => p.variants.every(v => v.preco == null)), 'nenhum preço aparece');
+  const cat = montarCatalogo({modo: 'producao', agora: new Date('2027-01-02T12:00:00-03:00')});
+  assert.ok(cat.every(p => p.variants.every(v => v.preco == null)), 'sem campanha, nenhum preço aparece');
   const odin = cat.find(p => p.id === 'colchao-odin');
   assert.equal(odin.variants.find(v => v.id === 'king').sku, '000675');
   const ids = produtosLoja.flatMap(p => p.variants.map(v => p.id + '/' + v.id));
@@ -112,4 +112,12 @@ test('catálogo da loja: sem preço publicado, código da loja e estoque do rela
   const skus = produtosLoja.flatMap(p => p.variants.map(v => v.sku));
   assert.equal(new Set(skus).size, skus.length, 'cada código da loja aparece uma vez');
   assert.ok(produtosLoja.every(p => p.variants.every(v => v.estoque === null || v.estoque >= 0)));
+});
+
+test('campanha com mostrarPrecos: preço só nas ofertas e só no período', async () => {
+  const {campanhas} = await import('../config.js');
+  const c = campanhas.find(x => x.id === 'fecha-ano-2026');
+  const comPreco = quando => montarCatalogo({modo: 'producao', precos: false, agora: new Date(quando)}).flatMap(p => p.variants.filter(v => v.preco != null).map(v => p.id + '/' + v.id)).sort();
+  assert.deepEqual(comPreco('2026-12-31T12:00:00-03:00'), c.ofertas.map(o => o.produto + '/' + o.variante).sort());
+  assert.deepEqual(comPreco('2027-01-01T00:00:00-03:00'), []);
 });

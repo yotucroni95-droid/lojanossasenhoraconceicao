@@ -1,7 +1,7 @@
 // Painel da loja (#/painel): a equipe entra com e-mail e senha e edita produtos, fotos, estoque e campanhas.
 // Os dados vão para o banco (Supabase). As regras do banco só deixam e-mails da tabela "equipe" alterar algo.
-import {banco} from '../config.js?v=19';
-import {bancoAtivo} from '../loja/remoto.js?v=19';
+import {banco} from '../config.js?v=20';
+import {bancoAtivo} from '../loja/remoto.js?v=20';
 
 const SUPABASE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -24,7 +24,7 @@ const lerReais = t => { t = String(t || '').replace(/[R$\s]/g, ''); if (!t) retu
 export async function abrirPainel(el, contexto) {
   raiz = el; ctx = contexto;
   if (!document.querySelector('link[data-painel]')) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'painel/painel.css?v=19'; l.dataset.painel = '1'; document.head.appendChild(l);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'painel/painel.css?v=20'; l.dataset.painel = '1'; document.head.appendChild(l);
   }
   if (!bancoAtivo()) {
     raiz.innerHTML = '<div class="pn-caixa"><h1>Painel da loja</h1><p>O painel ainda não foi ativado. Falta ligar o site ao banco de dados (Supabase).</p><p>Siga o guia em <b>painel/ATIVAR.md</b> e preencha <code>banco</code> em <code>config.js</code>.</p></div>';
@@ -231,7 +231,7 @@ const paraCampo = iso => { if (!iso) return ''; const d = new Date(new Date(iso)
 const deCampo = v => v ? v + ':00-03:00' : null;
 async function telaCampanhas() {
   const {data} = await sb.from('ajustes').select('dados').eq('site', siteAtual).eq('chave', 'campanhas').maybeSingle();
-  const lista = structuredClone(data?.dados || ctx.campanhas);
+  const salvas = data?.dados || [], lista = structuredClone([...salvas, ...ctx.campanhas.filter(c => !salvas.some(x => x.id === c.id))]);
   conteudo().innerHTML = '<form class="pn-editor" data-camp><p class="pn-nota">Horário de Brasília. Fora do período, a campanha some sozinha do site.</p>' + lista.map((c, i) => '<fieldset data-i="' + i + '"><legend>' + esc(c.nome) + '</legend>' +
     '<div class="pn-2"><label>Nome<input data-c="nome" value="' + esc(c.nome) + '"></label><label>Frase de chamada<input data-c="chamada" value="' + esc(c.chamada) + '"></label></div>' +
     '<label class="pn-check"><input type="checkbox" data-c="todosOsProdutos"' + (c.todosOsProdutos ? ' checked' : '') + '> Vale para todos os produtos</label>' +

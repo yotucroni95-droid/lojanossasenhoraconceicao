@@ -1,10 +1,10 @@
-import {modo, loja, entrega, pagamento, campanhas, metricas} from './config.js?v=19';
-import {products as produtosBase} from './catalogo.js?v=19';
-import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=19';
+import {modo, loja, entrega, pagamento, campanhas, metricas} from './config.js?v=20';
+import {products as produtosBase} from './catalogo.js?v=20';
+import {pendentesLoja, produtosLoja} from './catalogo-loja.js?v=20';
 import {categories, montarCatalogo, acharProduto, acharVariante, disponibilidade, medidasTexto, cm, pendencias, galeria, cotar, faseCampanha,
-  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=19';
-import {animarPagina} from './movimento.js?v=19';
-import {carregarCatalogoRemoto} from './loja/remoto.js?v=19';
+  mensagemProduto, mensagemPedido, linkWhatsapp, reais} from './loja/regras.js?v=20';
+import {animarPagina} from './movimento.js?v=20';
+import {carregarCatalogoRemoto} from './loja/remoto.js?v=20';
 carregarCatalogoRemoto(atualizarDoBanco);
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -76,14 +76,16 @@ function toast(text) { const el = $('#toast'); el.textContent = text; el.classLi
 function closeMenu() { $('#mobile-nav').hidden = true; $('.menu-toggle').setAttribute('aria-expanded', 'false'); $('.menu-toggle').setAttribute('aria-label', 'Abrir menu'); }
 
 // ---------- peças de interface ----------
+// Oferta = item de campanha vigente com preço, ou preço menor que o anterior.
+const emOferta = v => v.preco != null && Boolean(v.campanha || (v.precoDe && v.precoDe > v.preco));
 function precoHtml(v, compacto = false) {
   if (v.preco == null) return '<p class="price-consult">' + (blackGeral() ? (compacto ? 'Preço de Black Friday · consulte' : 'Preço de Black Friday: consulte pelo WhatsApp') : comPreco || compacto ? 'Preço sob consulta' : 'Consulte o preço pelo WhatsApp') + '</p>';
   return '<div class="price' + (compacto ? ' compact' : '') + '">' + (v.precoDe && v.precoDe > v.preco ? '<s>' + reais(v.precoDe) + '</s>' : '') +
-    '<strong>' + reais(v.preco) + '</strong><span>à vista</span>' + (v.parcelado ? '<small>ou ' + v.parcelado.vezes + 'x de ' + reais(v.parcelado.valor) + '</small>' : '') +
+    '<strong>' + reais(v.preco) + '</strong><span>à vista</span>' + (v.parcelado ? '<small>ou ' + v.parcelado.vezes + 'x de ' + reais(v.parcelado.valor) + (v.parcelado.vezes * v.parcelado.valor - v.preco > 1 ? ' (total ' + reais(v.parcelado.vezes * v.parcelado.valor) + ')' : '') + '</small>' : '') +
     (teste && v.valoresTeste ? '<em class="test-flag">Valor de teste</em>' : '') + '</div>';
 }
 function card(p) {
-  const v = p.variants.find(x => disponibilidade(x).codigo !== 'esgotado') || p.variants[0];
+  const v = p.variants.find(x => emOferta(x) && disponibilidade(x).codigo !== 'esgotado') || p.variants.find(x => disponibilidade(x).codigo !== 'esgotado') || p.variants[0];
   const disp = disponibilidade(v);
   const badge = v.campanha ? '<span class="card-badge campaign">' + esc(v.nomeCampanha) + '</span>' : p.demo ? '<span class="card-badge demo">Demonstração</span>' : disp.codigo === 'esgotado' ? '<span class="card-badge">Esgotado</span>' : blackGeral() ? '<span class="card-badge campaign">' + esc(blackGeral().nome) + '</span>' : p.tag ? '<span class="card-badge">' + esc(p.tag) + '</span>' : '';
   return '<article class="product-card' + (economia ? '' : ' reveal') + '">' + botaoFav(p) + '<a class="product-cover" href="#/produto/' + p.id + '?cor=' + v.id + '">' +
@@ -159,7 +161,7 @@ function sugestoes(input) {
 // ---------- páginas ----------
 function home() {
   const camp = campanhaVisivel();
-  const ofertas = catalogo.filter(p => p.variants.some(v => v.precoDe && v.preco != null && v.precoDe > v.preco));
+  const ofertas = catalogo.filter(p => p.variants.some(emOferta));
   const vitrine = catalogo.filter(naVitrine);
   const conta = id => vitrine.filter(p => p.category === id).length;
   const capa = id => vitrine.filter(p => p.category === id && p.variants[0]?.imageTipo !== 'ilustrativa').sort((x, y) => beleza(y) - beleza(x))[0]?.variants[0]?.image || categories.find(c => c.id === id)?.image;
@@ -169,7 +171,7 @@ function home() {
   '<section class="atalhos" aria-label="Categorias"><div class="atalhos-trilho">' +
   categoriasVisiveis.filter(c => conta(c.id)).map(c => '<a class="atalho" href="#/catalogo?categoria=' + c.id + '"><span class="atalho-foto"><img src="' + capa(c.id) + '" alt="" width="160" height="160" loading="lazy" decoding="async"></span><b>' + c.name + '</b><small>' + conta(c.id) + ' produtos</small></a>').join('') + '</div></section>' +
   campaignBanner(camp) +
-  (ofertas.length ? '<section class="section offers"><div class="section-heading"><div><p class="eyebrow">' + (camp?.fase === 'ativa' ? esc(camp.nome).toUpperCase() + ' · ATÉ ' + dataCurta(camp.fim) : 'OFERTAS VIGENTES') + '</p><h2>Ofertas de agora</h2></div><a class="text-link" href="#/promocoes">Ver todas ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + ofertas.slice(0, 4).map(card).join('') + '</div></section>' : '') +
+  (ofertas.length ? '<section class="section offers"><div class="section-heading"><div><p class="eyebrow">' + (camp?.fase === 'ativa' ? esc(camp.nome).toUpperCase() + ' · ATÉ ' + dataCurta(camp.fim) : 'OFERTAS VIGENTES') + '</p><h2>Ofertas de agora</h2></div><a class="text-link" href="#/promocoes">Ver todas ' + icon('arrow') + '</a></div><div class="product-grid home-grid">' + ofertas.slice(0, 8).map(card).join('') + '</div></section>' : '') +
   '<ul class="beneficios" aria-label="Como funciona"><li>' + icon('whatsapp') + '<span><b>Atendimento no WhatsApp</b>Preço e disponibilidade na hora</span></li><li>' + icon('store') + '<span><b>Retire na loja</b>Rua do Progresso, Centro</span></li><li>' + icon('truck') + '<span><b>Entrega na região</b>Frete combinado no atendimento</span></li><li>' + icon('ruler') + '<span><b>Fotos e medidas</b>Confira se cabe antes de comprar</span></li></ul>' +
   prateleiras(vitrine, extras) +
   '<section class="loja-faixa section"><article><p class="eyebrow">VISITE A LOJA</p><h2>' + esc(loja.enderecoLinhas[0]) + '</h2><p>' + loja.enderecoLinhas.slice(1, 2).map(esc).join('') + '<br>' + loja.horarios.map(esc).join('<br>') + '</p><a class="button dark" href="' + loja.mapa + '" target="_blank" rel="noopener">' + icon('pin') + ' Como chegar</a></article>' +
@@ -188,7 +190,7 @@ function setHeroPause() { const btn = $('[data-hero-pause]'); if (btn) { btn.tex
 let filtro = {categoria: 'todos', busca: '', ordem: 'destaques', disponiveis: false, attrs: {}, lista: 'catalogo'};
 const valorAttr = (v, chave) => v.atributos?.[chave];
 const nomesFiltro = {acabamento: 'Cor / acabamento', tamanho: 'Tamanho', densidade: 'Densidade', lugares: 'Lugares', voltagem: 'Voltagem', tipo: 'Tipo', tecnologia: 'Tecnologia'};
-function baseLista() { return filtro.lista === 'ofertas' ? catalogo.filter(p => p.variants.some(v => v.precoDe && v.preco != null && v.precoDe > v.preco)) : catalogo.filter(p => naVitrine(p) && (!filtro.novidades || p.novidade)); }
+function baseLista() { return filtro.lista === 'ofertas' ? catalogo.filter(p => p.variants.some(emOferta)) : catalogo.filter(p => naVitrine(p) && (!filtro.novidades || p.novidade)); }
 function catalog(params = new URLSearchParams(), lista = 'catalogo') {
   filtro = {categoria: categories.some(c => c.id === params.get('categoria')) ? params.get('categoria') : 'todos', busca: params.get('busca') || '', ordem: 'destaques', disponiveis: false, attrs: {}, lista, novidades: params.has('novidades')};
   const ofertas = lista === 'ofertas', camp = campanhaVisivel();
@@ -285,7 +287,7 @@ function favoritosPage() {
 }
 const DUVIDAS = [
   ['Como faço para comprar?', 'Escolha a peça no site, selecione a cor ou a opção e toque em "Perguntar sobre este produto" ou adicione ao pedido. A mensagem chega pronta no WhatsApp da loja, e a equipe responde com preço, disponibilidade e entrega.'],
-  ['Por que o site não mostra os preços?', 'Preços e condições mudam com frequência. Para passar sempre o valor certo, a equipe informa o preço e as formas de pagamento direto no WhatsApp.'],
+  ['Por que alguns produtos não mostram o preço?', 'Os produtos em promoção aparecem com preço. Nos outros, preços e condições mudam com frequência: para passar sempre o valor certo, a equipe informa o preço e as formas de pagamento direto no WhatsApp.'],
   ['Vocês entregam?', 'Sim. Entregamos em Lagoa do Ouro e região. O frete depende do endereço e é combinado no atendimento antes de fechar a compra.'],
   ['Posso retirar na loja?', 'Pode. A loja fica na ' + loja.enderecoLinhas[0] + ', ' + loja.enderecoLinhas[1] + '. Horários: ' + loja.horarios.join('; ') + '.'],
   ['Os móveis vêm montados?', 'Depende da peça: muitos móveis chegam desmontados, com manual do fabricante. Pergunte no atendimento como funciona a montagem da peça que você escolheu.'],
@@ -413,7 +415,7 @@ const api = {
   },
   async local() {
     if (this.nucleoLocal) return this.nucleoLocal;
-    const {criarNucleo} = await import('./loja/pedidos.js?v=19');
+    const {criarNucleo} = await import('./loja/pedidos.js?v=20');
     this.nucleoLocal = criarNucleo({modo: 'teste', segredo: 'simulacao-no-navegador-0001',
       armazenamento: {async ler() { return ls.get('conceicao-simulacao-pagamentos', null); }, async gravar(s) { ls.set('conceicao-simulacao-pagamentos', s); }},
       provedor: {async criarCobranca(p) { return {url: '#/pagamento-teste/' + p.id, referencia: 'simulado'}; }}});
@@ -501,7 +503,7 @@ async function simulatedProviderPage(id) {
   main.dataset.order = p.id;
 }
 async function simulate(status) {
-  const {assinar} = await import('./loja/pedidos.js?v=19');
+  const {assinar} = await import('./loja/pedidos.js?v=20');
   const n = await api.local(), p = await n.consultar(main.dataset.order);
   const corpo = JSON.stringify({id: 'evt_' + Math.random().toString(36).slice(2), pedido: p.id, status, valor: p.total});
   const sig = await assinar('simulacao-no-navegador-0001', corpo);
@@ -558,7 +560,7 @@ function route(silencioso = false) {
   else if (path.startsWith('/pedido/')) orderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path.startsWith('/pagamento-teste/')) simulatedProviderPage(decodeURIComponent(path.split('/')[2] || ''));
   else if (path === '/manutencao') maintenancePage();
-  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=19').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
+  else if (path === '/painel') { document.title = 'Painel da loja | Nossa Senhora da Conceição'; main.innerHTML = '<section class="painel" id="painel"><p>Carregando o painel…</p></section>'; import('./painel/painel.js?v=20').then(m => m.abrirPainel($("#painel"), {produtosBase, idsLoja, categorias: categories, campanhas, exibirPrecos: loja.exibirPrecos})).catch(() => { main.innerHTML = '<section class="painel"><p>Não foi possível abrir o painel. Verifique a internet e tente de novo.</p></section>'; }); }
   else if (path === '/' || !path) home();
   else notFound();
   document.body.dataset.rota = path.split('/')[1] || 'inicio';
