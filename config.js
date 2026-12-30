@@ -62,24 +62,26 @@ export const campanhas = [
     chamada: 'Colchões e camas box com preço de promoção. Compre pelo WhatsApp.',
     // mostrarPrecos: os preços destas ofertas aparecem mesmo com exibirPrecos: false (autorizado em 30/12/2026).
     mostrarPrecos: true,
+    visual: 'vibrante',
     anuncioDesde: '2026-12-30T00:00:00-03:00',
     inicio: '2026-12-30T00:00:00-03:00',
     fim: '2027-01-09T23:59:59-03:00',
-    // Valores "de" e "por" enviados pela loja em 30/12/2026. O Ouro D20 veio sem valor "de".
+    // Preços enviados pela loja em 30/12/2026. precoDe = preço que a loja postou no grupo Produtos em 01/12
+    // (Oxford: 10/12). Os valores "de" da lista de 30/12 não foram praticados e não devem ser usados.
     ofertas: [
-      {produto: 'colchao-oxford', variante: 'casal', preco: 1099.99, precoDe: 1400},
+      {produto: 'colchao-oxford', variante: 'casal', preco: 1099.99, precoDe: 1399.99, aviso: 'Preço só do colchão. Base vendida à parte.'},
       {produto: 'colchao-ouro-d20', variante: 'casal', preco: 399.99},
       {produto: 'colchao-ouro-d20', variante: 'solteiro', preco: 199.99},
       {produto: 'colchao-ouro-d20', variante: 'solteiro-284', preco: 199.99},
-      {produto: 'colchao-lotus', variante: 'casal-17', preco: 749.99, precoDe: 1400},
-      {produto: 'colchao-lotus', variante: 'solteiro-17', preco: 469.99, precoDe: 800},
-      {produto: 'cama-delicato-auxiliar', variante: 'solteirao', preco: 1499.99, precoDe: 1800},
-      {produto: 'cama-box-auxiliar-cinza', variante: 'solteirao', preco: 799.99, precoDe: 1600},
-      {produto: 'cama-box-casal-bonssonhos', variante: 'casal', preco: 399.99, precoDe: 600},
-      {produto: 'cama-box-pillow-bonsono', variante: 'casal', preco: 749.99, precoDe: 999.99},
-      {produto: 'colchao-odin', variante: 'conjunto', preco: 2969.99, precoDe: 3600},
-      {produto: 'colchao-realeza-titanio', variante: 'conjunto', preco: 3299.99, precoDe: 3800},
-      {produto: 'colchao-zeus', variante: 'solteirao', preco: 999.99, precoDe: 1200}
+      {produto: 'colchao-lotus', variante: 'casal-17', preco: 749.99, precoDe: 799.99},
+      {produto: 'colchao-lotus', variante: 'solteiro-17', preco: 469.99, precoDe: 549.99},
+      {produto: 'cama-delicato-auxiliar', variante: 'solteirao', preco: 1499.99},
+      {produto: 'cama-box-auxiliar-cinza', variante: 'solteirao', preco: 799.99, precoDe: 875.99},
+      {produto: 'cama-box-casal-bonssonhos', variante: 'casal', preco: 399.99, precoDe: 459.99},
+      {produto: 'cama-box-pillow-bonsono', variante: 'casal', preco: 749.99},
+      {produto: 'colchao-odin', variante: 'conjunto', preco: 2969.99, precoDe: 3599.99},
+      {produto: 'colchao-realeza-titanio', variante: 'conjunto', preco: 3299.99},
+      {produto: 'colchao-zeus', variante: 'solteirao', preco: 999.99, aviso: 'Preço só do colchão. Base vendida à parte.'}
     ]
   }
 ];

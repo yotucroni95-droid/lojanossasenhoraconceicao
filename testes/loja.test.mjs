@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {importar, lerCsv} from '../ferramentas/importar-estoque.mjs';
 import {products, categories} from '../catalogo.js';
-import {montarCatalogo, cotar, mensagemPedido} from '../loja/regras.js';
+import {montarCatalogo, cotar, mensagemPedido, mensagemProduto, temPagina} from '../loja/regras.js';
 import {criarNucleo, assinar} from '../loja/pedidos.js';
 
 const csv = t => lerCsv(t.trim());
@@ -120,4 +120,19 @@ test('campanha com mostrarPrecos: preço só nas ofertas e só no período', asy
   const comPreco = quando => montarCatalogo({modo: 'producao', precos: false, agora: new Date(quando)}).flatMap(p => p.variants.filter(v => v.preco != null).map(v => p.id + '/' + v.id)).sort();
   assert.deepEqual(comPreco('2026-12-31T12:00:00-03:00'), c.ofertas.map(o => o.produto + '/' + o.variante).sort());
   assert.deepEqual(comPreco('2027-01-10T00:00:00-03:00'), []);
+});
+
+test('mensagem do pedido leva o link da página com a foto da opção escolhida', async () => {
+  const fs = await import('node:fs');
+  const {loja} = await import('../config.js');
+  const cat = montarCatalogo({modo: 'producao'}).filter(temPagina);
+  assert.ok(cat.length > 200);
+  for (const p of cat) for (const v of p.variants) {
+    const url = mensagemProduto({p, v, modo: 'producao'}).match(/Foto e link: (\S+)/)[1];
+    assert.ok(url.startsWith(loja.canonico + 'p/'), url);
+    const html = fs.readFileSync(new URL('../' + new URL(url).pathname.split('/').slice(2).join('/'), import.meta.url), 'utf8');
+    assert.ok(html.includes('og:image" content="' + loja.canonico + v.image + '"'), p.id + '/' + v.id);
+  }
+  const c = cotar(cat, [{id: 'colchao-oxford', variant: 'casal', qty: 1}]);
+  assert.match(mensagemPedido({cotacao: c, modo: 'producao'}), /Foto e link: \S+p\/colchao-oxford\.html\?cor=casal/);
 });

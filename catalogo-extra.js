@@ -2358,10 +2358,13 @@ export const produtosNovos = [
     "arquivo": "oferta enviada pela loja no WhatsApp (30/12/2026)"
    }
   ],
-  "images": [],
+  "images": [
+   "assets/catalogo/box-bonssonhos.jpg"
+  ],
   "details": [
    "Tamanho casal padrão",
-   "Estampa floral em tons de cinza"
+   "Estampa floral em tons de cinza",
+   "A segunda foto mostra o produto real na loja, ainda embalado"
   ],
   "vitrine": true,
   "category": "colchoes",
@@ -2370,7 +2373,7 @@ export const produtosNovos = [
     "id": "casal",
     "name": "Casal padrão",
     "color": "#8b8d91",
-    "image": "assets/catalogo/box-bonssonhos.jpg",
+    "image": "assets/catalogo/web-000729.jpg",
     "preco": null,
     "estoque": null,
     "medidas": null,
@@ -2378,7 +2381,7 @@ export const produtosNovos = [
      "tipo": "Cama box",
      "tamanho": "Casal"
     },
-    "imageTipo": "catalogo",
+    "imageTipo": "ilustrativa",
     "parcelado": null
    }
   ],
@@ -2401,11 +2404,14 @@ export const produtosNovos = [
     "arquivo": "oferta enviada pela loja no WhatsApp (30/12/2026)"
    }
   ],
-  "images": [],
+  "images": [
+   "assets/catalogo/box-pillow-bonsono.jpg"
+  ],
   "details": [
    "Colchão e base em uma peça só",
    "Pillow no tampo",
-   "Tampo claro e laterais em cinza"
+   "Tampo claro e laterais em cinza",
+   "A segunda foto mostra o produto real na loja, ainda embalado"
   ],
   "vitrine": true,
   "category": "colchoes",
@@ -2414,7 +2420,7 @@ export const produtosNovos = [
     "id": "casal",
     "name": "Casal",
     "color": "#8b8d91",
-    "image": "assets/catalogo/box-pillow-bonsono.jpg",
+    "image": "assets/catalogo/web-000318.jpg",
     "preco": null,
     "estoque": null,
     "medidas": null,
@@ -2422,7 +2428,7 @@ export const produtosNovos = [
      "tipo": "Cama box conjugada",
      "tamanho": "Casal"
     },
-    "imageTipo": "catalogo",
+    "imageTipo": "ilustrativa",
     "parcelado": null
    }
   ],
@@ -3873,21 +3879,22 @@ export const produtosAtualizados = [
   "details": [
    "Colchão com 32 cm de altura",
    "Revestimento em malha",
-   "Disponível em Queen e King; base vendida separadamente"
+   "Colchão em Queen e King; base à parte ou no conjunto King"
   ],
   "vitrine": true,
   "category": "colchoes",
   "variants": [
    {
     "id": "conjunto",
-    "name": "Conjunto colchão + base (tamanho a confirmar)",
+    "name": "Conjunto King (colchão + base)",
     "color": "#d9d2c5",
     "image": "assets/catalogo/jc-odin.jpg",
     "preco": null,
     "estoque": null,
     "medidas": null,
     "atributos": {
-     "tipo": "Conjunto (colchão + base)"
+     "tipo": "Conjunto (colchão + base)",
+     "tamanho": "King"
     },
     "imageTipo": "catalogo",
     "parcelado": null
