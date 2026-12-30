@@ -1,9 +1,9 @@
 // Regras compartilhadas entre o site e o servidor de pagamento: preço vigente, campanha,
 // estoque, frete e mensagens. O servidor recalcula tudo com este mesmo código antes de cobrar.
-import {products, categories} from '../catalogo.js?v=22';
-import {produtosLoja} from '../catalogo-loja.js?v=22';
-import {campanhas, entrega, loja} from '../config.js?v=22';
-import {variantesTeste, ofertasTeste} from '../dados-teste.js?v=22';
+import {products, categories} from '../catalogo.js?v=23';
+import {produtosLoja} from '../catalogo-loja.js?v=23';
+import {campanhas, entrega, loja} from '../config.js?v=23';
+import {variantesTeste, ofertasTeste} from '../dados-teste.js?v=23';
 
 export {categories, campanhas, loja, entrega};
 

@@ -164,18 +164,18 @@ h2{font-size:clamp(22px,2.2vw,28px)}
 .site-header .cart-trigger{color:#2b241f}
 .site-header .menu-toggle span{background:#2b241f}
 
-/* Campanha vibrante (Fecha Ano): vermelho e amarelo, preço em destaque */
-:root{--promo:#d50f1e;--promo-escuro:#a50713;--sol:#ffd91a}
+/* Campanha em destaque (Fecha Ano): marrom e dourado da loja, com o preço em dourado vivo */
+:root{--promo:#2a1a10;--promo-escuro:#180e08;--sol:#f7bd3f;--sol-claro:#ffd877}
 .price.promo{margin:8px 0 4px}
-.price.promo strong{background:var(--sol);color:#b30311;font-weight:800;font-size:32px;letter-spacing:-.04em;padding:5px 11px 6px;border-radius:9px;white-space:nowrap}
+.price.promo strong{background:linear-gradient(100deg,var(--sol-claro),var(--sol));color:#22140b;font-weight:800;font-size:32px;letter-spacing:-.04em;padding:5px 11px 6px;border-radius:9px;white-space:nowrap}
 .price.promo s{font-weight:600;color:#6b5f55}
 .price.compact.promo strong,.offers .price.compact.promo strong{font-size:23px;padding:4px 9px 5px}
 .price .price-aviso{font-weight:600;color:var(--texto)}
-.product-card .card-badge.campaign{background:var(--promo);color:#fff}
-.campaign-banner.vibrante{background:var(--promo);color:#fff}
-.campaign-banner.vibrante .campaign-tag{background:var(--sol);color:#8f0410;font-weight:800;border-radius:6px}
-.campaign-banner.vibrante strong{font-weight:800;font-size:17px}
-.campaign-banner.vibrante>span:last-child{color:#fff}
+.product-card .card-badge.campaign{background:var(--promo);color:var(--sol-claro)}
+.campaign-banner.vibrante{background:linear-gradient(100deg,var(--sol-claro),var(--sol));color:#22140b}
+.campaign-banner.vibrante .campaign-tag{background:var(--promo);color:var(--sol-claro);font-weight:800;border-radius:6px}
+.campaign-banner.vibrante strong{font-weight:800;font-size:17px;color:#22140b}
+.campaign-banner.vibrante>span:last-child{color:#22140b}
 .offers.vibrante{background:linear-gradient(180deg,var(--promo),var(--promo-escuro))}
 .offers.vibrante .section-heading h2{color:#fff}.offers.vibrante .section-heading .eyebrow{color:var(--sol)}
 .offers.vibrante .section-heading .text-link{color:#fff;border-color:var(--sol)}
