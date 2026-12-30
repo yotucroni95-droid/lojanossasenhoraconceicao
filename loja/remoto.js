@@ -1,12 +1,10 @@
 // Catálogo editável pelo painel da loja (#/painel). Os dados ficam no banco (Supabase).
 // Se o banco não estiver configurado ou não responder, o site usa o catálogo fixo dos arquivos.
-import {products} from '../catalogo.js?v=20';
-import {campanhas, banco, loja} from '../config.js?v=20';
+import {products} from '../catalogo.js?v=19';
+import {campanhas, banco, loja} from '../config.js?v=19';
 
 const CACHE = 'conceicao-catalogo-remoto';
 export const bancoAtivo = () => Boolean(banco?.url && banco?.chave && banco?.site);
-// Campanhas do config.js que ainda não foram salvas no painel continuam valendo; as salvas no painel têm prioridade.
-const campanhasDoSite = [...campanhas];
 export let origemCatalogo = 'arquivos';
 
 // Só aceita fotos do próprio site ou do armazenamento do banco.
@@ -25,7 +23,7 @@ function aplicar(dados) {
   if (!lista.length) return false;
   products.splice(0, products.length, ...lista);
   const camp = dados.ajustes?.find(a => a.chave === 'campanhas')?.dados;
-  if (Array.isArray(camp) && camp.length) campanhas.splice(0, campanhas.length, ...camp, ...campanhasDoSite.filter(c => !camp.some(x => x.id === c.id)));
+  if (Array.isArray(camp) && camp.length) campanhas.splice(0, campanhas.length, ...camp);
   const aj = dados.ajustes?.find(a => a.chave === 'loja')?.dados;
   if (typeof aj?.exibirPrecos === 'boolean') loja.exibirPrecos = aj.exibirPrecos;
   origemCatalogo = 'banco';
